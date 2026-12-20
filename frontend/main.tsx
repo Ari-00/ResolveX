@@ -68,7 +68,10 @@ function authorize(t: string) {
 function renew() {
   return (refresh ??= api
     .post("/auth/refresh", {})
-    .then((r) => authorize(r.data.token))
+    .then((r) => {
+      if (!r.data?.token) return Promise.reject(new Error("unauthenticated"));
+      authorize(r.data.token);
+    })
     .finally(() => (refresh = undefined)));
 }
 api.interceptors.response.use(

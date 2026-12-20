@@ -82,13 +82,37 @@ public class App {
   }
 
   @Bean
+  @Profile({"dev", "demo"})
+  ApplicationRunner quickSeed(JdbcTemplate db, BCryptPasswordEncoder p) {
+    return args -> {
+      Object[][] accounts = {
+        { "admin@gmail.com", "ADMIN", "IT", null },
+        { "engineer@gmail.com", "ENGINEER", "IT", "Network" },
+        { "employee@gmail.com", "EMPLOYEE", "IT", null },
+      };
+      for (Object[] a : accounts) {
+        String email = (String) a[0];
+        db.update(
+          "insert into users(email,hash,role,department,skill) values(?,?,?,?,?) on conflict (email) do nothing",
+          email,
+          p.encode(email),
+          a[1],
+          a[2],
+          a[3]
+        );
+      }
+    };
+  }
+
+  @Bean
   @Profile("dev & !prod")
   ApplicationRunner seed(
     JdbcTemplate db,
     BCryptPasswordEncoder p,
-    @Value("${DEMO_PASSWORD}") String pass
+    @Value("${DEMO_PASSWORD:}") String pass
   ) {
     return args -> {
+      if (pass.isEmpty()) return;
       if (pass.length() < 12) throw new IllegalArgumentException();
       String hash = p.encode(pass);
       for (String name : "admin engineer tech employee employee2 employee3 employee4 employee5".split(
