@@ -1,0 +1,57 @@
+[
+  {
+    "name": "HttpOnly SameSite refresh cookie",
+    "passed": true,
+    "ms": 406.0
+  },
+  {
+    "name": "Refresh rotation",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Missing CSRF header denied",
+    "passed": true,
+    "ms": 16.0
+  },
+  {
+    "name": "Input validation",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "File signature rejection",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Team management restricted",
+    "passed": true,
+    "ms": 16.0
+  },
+  {
+    "name": "Employee note rejected",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Logout revokes refresh",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Logout invalidates access token",
+    "passed": true,
+    "ms": 0.0
+  },
+  {
+    "name": "Login throttling",
+    "passed": true,
+    "ms": 844.0
+  },
+  {
+    "name": "Scheduled thresholds once each",
+    "passed": true,
+    "ms": 15.0
+  }
+]

@@ -1,0 +1,24 @@
+East VPN handshake timeout,VPN handshake timeout east office,1
+East VPN handshake timeout,Unable to connect from eastern branch,1
+East VPN handshake timeout,West VPN handshake timeout,0
+East VPN handshake timeout,VPN certificate renewal,0
+Payroll portal blank after login,After login payroll portal is blank,1
+Payroll portal blank after login,White page when checking my pay,1
+Payroll portal blank after login,Payroll portal blank before login,0
+Payroll portal blank after login,Payroll portal new starter request,0
+Floor six printer jam,Printer jam on floor six again,1
+Floor six printer jam,Paper stuck upstairs near reception,1
+Floor six printer jam,Floor seven printer jam,0
+Floor six printer jam,Floor six printer jam training,0
+Email delivery delayed,Delayed email delivery,1
+Email delivery delayed,Mail arrives hours late,1
+Email delivery delayed,Email delivery failed,0
+Email delivery delayed,Calendar meeting delayed,0
+Warehouse wifi keeps dropping,Warehouse wifi dropping,1
+Warehouse wifi keeps dropping,Scanner loses wireless signal at warehouse,1
+Warehouse wifi keeps dropping,Warehouse wifi keeps dropping guide,0
+Warehouse wifi keeps dropping,Warehouse printer offline,0
+Build queue frozen,The build queue is frozen,1
+Build queue frozen,CI jobs never start,1
+Build queue frozen,Build queue frozen screenshot request,0
+Build queue frozen,Printer queue frozen,0

@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: rx
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 3s
+      retries: 20
+  api:
+    build: ../../backend
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      BIND: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/rx
+      JAVA_TOOL_OPTIONS: -Xmx256m -XX:ActiveProcessorCount=3
+    mem_limit: 640m
+  web:
+    build: ../../frontend
+    depends_on: [api]
+    ports: ["127.0.0.1::8080"]
+    mem_limit: 96m

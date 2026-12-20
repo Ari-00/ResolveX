@@ -1,0 +1,40 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: mvn -B -f backend/pom.xml verify
+      - name: Require the PostgreSQL integration suite
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; suite=ET.parse('backend/target/surefire-reports/TEST-rx.DatabaseTest.xml').getroot();assert int(suite.get('tests'))>0 and int(suite.get('skipped'))==0"
+      - run: cd frontend && npm ci && npm run lint && npm test && npm run build
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build and start the isolated Compose stack
+        run: |
+          sh scripts/setup/init.sh
+          RX_EXTRAS=true docker compose --profile app --profile extras up -d --build
+      - name: Exercise Nginx, role access and WebSocket
+        run: |
+          python -m pip install playwright==1.66.1
+          python tests/e2e/compose.py compose
+          python -c "import json; checks=json.load(open('benchmarks/raw-results/compose.json'));assert len(checks)==5 and all(item['passed'] for item in checks)"
+      - name: Stop disposable CI stack
+        if: always()
+        run: docker compose --profile app --profile extras down --volumes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification
+          path: |
+            backend/target/site/jacoco
+            backend/target/surefire-reports
+            benchmarks/raw-results/compose.json

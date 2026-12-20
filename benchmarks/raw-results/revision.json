@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Non-admin cannot set weights",
+    "passed": true,
+    "ms": 563.0
+  },
+  {
+    "name": "Require 100 percent total",
+    "passed": true,
+    "ms": 0.0
+  },
+  {
+    "name": "JPA version advanced",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Stale policy edit returns conflict",
+    "passed": true,
+    "ms": 0.0
+  },
+  {
+    "name": "Preferences saved",
+    "passed": true,
+    "ms": 62.0
+  },
+  {
+    "name": "Multiple skill persistence",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Invalid skill rolls back",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "WebSocket authentication",
+    "passed": true,
+    "ms": 891.0
+  },
+  {
+    "name": "WebSocket recipient isolation",
+    "passed": true,
+    "ms": 390.0
+  },
+  {
+    "name": "Private note sends no employee signal",
+    "passed": true,
+    "ms": 453.0
+  },
+  {
+    "name": "Signature-only PNG rejected",
+    "passed": true,
+    "ms": 16.0
+  },
+  {
+    "name": "Correlation header present",
+    "passed": true,
+    "ms": 16.0
+  },
+  {
+    "name": "Socket closed after logout",
+    "passed": true,
+    "ms": 4890.0
+  }
+]

@@ -1,0 +1,120 @@
+tune,VPN gateway connection failed,connection failed VPN gateway,true,1.0
+tune,VPN gateway connection failed,VPN gateway connection failed today,true,0.8944271909999159
+tune,VPN gateway connection failed,My VPN gateway connection failed,true,1.0
+tune,VPN gateway connection failed,VPN gateway connection failed repeatedly today,true,0.8164965809277261
+tune,VPN gateway connection failed,VPN gateway failed,true,0.8660254037844387
+tune,VPN gateway connection failed,VPN gateway cannot connect,true,0.5
+tune,VPN gateway connection failed,VPN gateway login denied,false,0.5
+tune,VPN gateway connection failed,VPN gateway connection slow,false,0.75
+tune,VPN gateway connection failed,VPN gateway connection failed audit export,false,0.8164965809277261
+tune,VPN gateway connection failed,VPN gateway access request,false,0.5
+tune,Payroll portal connection failed,connection failed Payroll portal,true,1.0
+tune,Payroll portal connection failed,Payroll portal connection failed today,true,0.8944271909999159
+tune,Payroll portal connection failed,My Payroll portal connection failed,true,1.0
+tune,Payroll portal connection failed,Payroll portal connection failed repeatedly today,true,0.8164965809277261
+tune,Payroll portal connection failed,Payroll portal failed,true,0.8660254037844387
+tune,Payroll portal connection failed,Payroll portal cannot connect,true,0.5
+tune,Payroll portal connection failed,Payroll portal login denied,false,0.5
+tune,Payroll portal connection failed,Payroll portal connection slow,false,0.75
+tune,Payroll portal connection failed,Payroll portal connection failed audit export,false,0.8164965809277261
+tune,Payroll portal connection failed,Payroll portal access request,false,0.5
+tune,Remote desktop connection failed,connection failed Remote desktop,true,1.0
+tune,Remote desktop connection failed,Remote desktop connection failed today,true,0.8944271909999159
+tune,Remote desktop connection failed,My Remote desktop connection failed,true,1.0
+tune,Remote desktop connection failed,Remote desktop connection failed repeatedly today,true,0.8164965809277261
+tune,Remote desktop connection failed,Remote desktop failed,true,0.8660254037844387
+tune,Remote desktop connection failed,Remote desktop cannot connect,true,0.5
+tune,Remote desktop connection failed,Remote desktop login denied,false,0.5
+tune,Remote desktop connection failed,Remote desktop connection slow,false,0.75
+tune,Remote desktop connection failed,Remote desktop connection failed audit export,false,0.8164965809277261
+tune,Remote desktop connection failed,Remote desktop access request,false,0.5
+tune,Project share connection failed,connection failed Project share,true,1.0
+tune,Project share connection failed,Project share connection failed today,true,0.8944271909999159
+tune,Project share connection failed,My Project share connection failed,true,1.0
+tune,Project share connection failed,Project share connection failed repeatedly today,true,0.8164965809277261
+tune,Project share connection failed,Project share failed,true,0.8660254037844387
+tune,Project share connection failed,Project share cannot connect,true,0.5
+tune,Project share connection failed,Project share login denied,false,0.5
+tune,Project share connection failed,Project share connection slow,false,0.75
+tune,Project share connection failed,Project share connection failed audit export,false,0.8164965809277261
+tune,Project share connection failed,Project share access request,false,0.5
+tune,Meeting room connection failed,connection failed Meeting room,true,1.0
+tune,Meeting room connection failed,Meeting room connection failed today,true,0.8944271909999159
+tune,Meeting room connection failed,My Meeting room connection failed,true,1.0
+tune,Meeting room connection failed,Meeting room connection failed repeatedly today,true,0.8164965809277261
+tune,Meeting room connection failed,Meeting room failed,true,0.8660254037844387
+tune,Meeting room connection failed,Meeting room cannot connect,true,0.5
+tune,Meeting room connection failed,Meeting room login denied,false,0.5
+tune,Meeting room connection failed,Meeting room connection slow,false,0.75
+tune,Meeting room connection failed,Meeting room connection failed audit export,false,0.8164965809277261
+tune,Meeting room connection failed,Meeting room access request,false,0.5
+tune,Finance database connection failed,connection failed Finance database,true,1.0
+tune,Finance database connection failed,Finance database connection failed today,true,0.8944271909999159
+tune,Finance database connection failed,My Finance database connection failed,true,1.0
+tune,Finance database connection failed,Finance database connection failed repeatedly today,true,0.8164965809277261
+tune,Finance database connection failed,Finance database failed,true,0.8660254037844387
+tune,Finance database connection failed,Finance database cannot connect,true,0.5
+tune,Finance database connection failed,Finance database login denied,false,0.5
+tune,Finance database connection failed,Finance database connection slow,false,0.75
+tune,Finance database connection failed,Finance database connection failed audit export,false,0.8164965809277261
+tune,Finance database connection failed,Finance database access request,false,0.5
+holdout,Mail server connection failed,connection failed Mail server,true,1.0
+holdout,Mail server connection failed,Mail server connection failed today,true,0.8944271909999159
+holdout,Mail server connection failed,My Mail server connection failed,true,1.0
+holdout,Mail server connection failed,Mail server connection failed repeatedly today,true,0.8164965809277261
+holdout,Mail server connection failed,Mail server failed,true,0.8660254037844387
+holdout,Mail server connection failed,Mail server cannot connect,true,0.5
+holdout,Mail server connection failed,Mail server login denied,false,0.5
+holdout,Mail server connection failed,Mail server connection slow,false,0.75
+holdout,Mail server connection failed,Mail server connection failed audit export,false,0.8164965809277261
+holdout,Mail server connection failed,Mail server access request,false,0.5
+holdout,Customer directory connection failed,connection failed Customer directory,true,1.0
+holdout,Customer directory connection failed,Customer directory connection failed today,true,0.8944271909999159
+holdout,Customer directory connection failed,My Customer directory connection failed,true,1.0
+holdout,Customer directory connection failed,Customer directory connection failed repeatedly today,true,0.8164965809277261
+holdout,Customer directory connection failed,Customer directory failed,true,0.8660254037844387
+holdout,Customer directory connection failed,Customer directory cannot connect,true,0.5
+holdout,Customer directory connection failed,Customer directory login denied,false,0.5
+holdout,Customer directory connection failed,Customer directory connection slow,false,0.75
+holdout,Customer directory connection failed,Customer directory connection failed audit export,false,0.8164965809277261
+holdout,Customer directory connection failed,Customer directory access request,false,0.5
+holdout,Build agent connection failed,connection failed Build agent,true,1.0
+holdout,Build agent connection failed,Build agent connection failed today,true,0.8944271909999159
+holdout,Build agent connection failed,My Build agent connection failed,true,1.0
+holdout,Build agent connection failed,Build agent connection failed repeatedly today,true,0.8164965809277261
+holdout,Build agent connection failed,Build agent failed,true,0.8660254037844387
+holdout,Build agent connection failed,Build agent cannot connect,true,0.5
+holdout,Build agent connection failed,Build agent login denied,false,0.5
+holdout,Build agent connection failed,Build agent connection slow,false,0.75
+holdout,Build agent connection failed,Build agent connection failed audit export,false,0.8164965809277261
+holdout,Build agent connection failed,Build agent access request,false,0.5
+holdout,Printer queue connection failed,connection failed Printer queue,true,1.0
+holdout,Printer queue connection failed,Printer queue connection failed today,true,0.8944271909999159
+holdout,Printer queue connection failed,My Printer queue connection failed,true,1.0
+holdout,Printer queue connection failed,Printer queue connection failed repeatedly today,true,0.8164965809277261
+holdout,Printer queue connection failed,Printer queue failed,true,0.8660254037844387
+holdout,Printer queue connection failed,Printer queue cannot connect,true,0.5
+holdout,Printer queue connection failed,Printer queue login denied,false,0.5
+holdout,Printer queue connection failed,Printer queue connection slow,false,0.75
+holdout,Printer queue connection failed,Printer queue connection failed audit export,false,0.8164965809277261
+holdout,Printer queue connection failed,Printer queue access request,false,0.5
+holdout,Staff intranet connection failed,connection failed Staff intranet,true,1.0
+holdout,Staff intranet connection failed,Staff intranet connection failed today,true,0.8944271909999159
+holdout,Staff intranet connection failed,My Staff intranet connection failed,true,1.0
+holdout,Staff intranet connection failed,Staff intranet connection failed repeatedly today,true,0.8164965809277261
+holdout,Staff intranet connection failed,Staff intranet failed,true,0.8660254037844387
+holdout,Staff intranet connection failed,Staff intranet cannot connect,true,0.5
+holdout,Staff intranet connection failed,Staff intranet login denied,false,0.5
+holdout,Staff intranet connection failed,Staff intranet connection slow,false,0.75
+holdout,Staff intranet connection failed,Staff intranet connection failed audit export,false,0.8164965809277261
+holdout,Staff intranet connection failed,Staff intranet access request,false,0.5
+holdout,Backup console connection failed,connection failed Backup console,true,1.0
+holdout,Backup console connection failed,Backup console connection failed today,true,0.8944271909999159
+holdout,Backup console connection failed,My Backup console connection failed,true,1.0
+holdout,Backup console connection failed,Backup console connection failed repeatedly today,true,0.8164965809277261
+holdout,Backup console connection failed,Backup console failed,true,0.8660254037844387
+holdout,Backup console connection failed,Backup console cannot connect,true,0.5
+holdout,Backup console connection failed,Backup console login denied,false,0.5
+holdout,Backup console connection failed,Backup console connection slow,false,0.75
+holdout,Backup console connection failed,Backup console connection failed audit export,false,0.8164965809277261
+holdout,Backup console connection failed,Backup console access request,false,0.5

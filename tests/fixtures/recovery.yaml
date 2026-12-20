@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${RX_TEST_DB:?}
+      POSTGRES_DB: verify
+    ports: ["127.0.0.1::5432"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 3s
+      retries: 20
+  broker:
+    image: rabbitmq:4.1-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: verify
+      RABBITMQ_DEFAULT_PASS: ${RX_TEST_BROKER:?}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"
+    ports: ["127.0.0.1:${RX_BROKER_PORT:?}:5672"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 5s
+      retries: 15
+  inbox:
+    image: axllent/mailpit:v1.24
+    ports: ["127.0.0.1::1025","127.0.0.1::8025"]
+    mem_limit: 96m
+
+  cache:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1::6379"]
+    mem_limit: 96m

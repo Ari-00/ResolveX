@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Employee creates ticket in Chrome",
+    "passed": true,
+    "ms": 1734.0
+  },
+  {
+    "name": "Private attachment round trip",
+    "passed": true,
+    "ms": 407.0
+  },
+  {
+    "name": "Engineer accepts and resolves in Chrome",
+    "passed": true,
+    "ms": 1500.0
+  },
+  {
+    "name": "Reopen after session refresh",
+    "passed": true,
+    "ms": 390.0
+  },
+  {
+    "name": "desktop layout after mobile table fix",
+    "passed": true,
+    "ms": 2156.0
+  },
+  {
+    "name": "mobile layout after mobile table fix",
+    "passed": true,
+    "ms": 1079.0
+  }
+]

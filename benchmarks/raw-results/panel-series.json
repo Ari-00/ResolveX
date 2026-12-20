@@ -1,0 +1,1 @@
+{"http_server_requests_seconds_count": true, "http_server_requests_seconds_bucket": true, "jvm_memory_used_bytes": true, "process_cpu_usage": true, "hikaricp_connections_active": true, "rx_catalog_hit_total": false, "rx_catalog_miss_total": true, "rabbitmq_queue_messages_ready": false, "rx_publish_failures_total": true}

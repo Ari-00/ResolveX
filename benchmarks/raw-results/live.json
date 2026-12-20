@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Anonymous denied",
+    "passed": true,
+    "ms": 93.0
+  },
+  {
+    "name": "Role dashboards",
+    "passed": true,
+    "ms": 953.0
+  },
+  {
+    "name": "Audit restricted",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Duplicate submit returns original",
+    "passed": true,
+    "ms": 266.0
+  },
+  {
+    "name": "Ownership enforced",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Hardware skill selected",
+    "passed": true,
+    "ms": 172.0
+  },
+  {
+    "name": "Concurrent acceptance 200 and 409",
+    "passed": true,
+    "ms": 94.0
+  },
+  {
+    "name": "Internal notes excluded",
+    "passed": true,
+    "ms": 94.0
+  },
+  {
+    "name": "Resolution needs notes",
+    "passed": true,
+    "ms": 46.0
+  },
+  {
+    "name": "Resolved with notes",
+    "passed": true,
+    "ms": 219.0
+  },
+  {
+    "name": "Employee reopening",
+    "passed": true,
+    "ms": 110.0
+  },
+  {
+    "name": "Admin reassignment",
+    "passed": true,
+    "ms": 125.0
+  },
+  {
+    "name": "Five distinct reporters",
+    "passed": true,
+    "ms": 937.0
+  },
+  {
+    "name": "Bulk resolution",
+    "passed": true,
+    "ms": 250.0
+  },
+  {
+    "name": "desktop dashboard fits",
+    "passed": true,
+    "ms": 5344.0
+  },
+  {
+    "name": "mobile dashboard fits",
+    "passed": true,
+    "ms": 1281.0
+  },
+  {
+    "name": "Analytics CSV",
+    "passed": true,
+    "ms": 391.0
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "chrome WCAG scan sign in",
+    "passed": true,
+    "ms": 125.0
+  },
+  {
+    "name": "chrome WCAG scan overview",
+    "passed": true,
+    "ms": 78.0
+  },
+  {
+    "name": "chrome WCAG scan team",
+    "passed": true,
+    "ms": 78.0
+  },
+  {
+    "name": "chrome WCAG scan preferences",
+    "passed": true,
+    "ms": 32.0
+  },
+  {
+    "name": "msedge WCAG scan sign in",
+    "passed": true,
+    "ms": 78.0
+  },
+  {
+    "name": "msedge WCAG scan overview",
+    "passed": true,
+    "ms": 78.0
+  },
+  {
+    "name": "msedge WCAG scan team",
+    "passed": true,
+    "ms": 63.0
+  },
+  {
+    "name": "msedge WCAG scan preferences",
+    "passed": true,
+    "ms": 16.0
+  }
+]

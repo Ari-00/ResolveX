@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Redis populated",
+    "passed": true,
+    "ms": 563.0
+  },
+  {
+    "name": "Catalog invalidation",
+    "passed": true,
+    "ms": 265.0
+  },
+  {
+    "name": "Outbox published and consumed",
+    "passed": true,
+    "ms": 250.0
+  },
+  {
+    "name": "Mailpit received mail",
+    "passed": true,
+    "ms": 16.0
+  }
+]

@@ -1,0 +1,183 @@
+BEGIN
+SET
+SELECT 200
+SELECT 100000
+ANALYZE
+ANALYZE
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=339862.64..339863.14 rows=200 width=12) (actual time=784.772..784.781 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=89601
+   ->  Seq Scan on staff u  (cost=0.00..339855.00 rows=200 width=12) (actual time=4.461..784.374 rows=200 loops=1)
+         Buffers: local hit=89601
+         SubPlan 1
+           ->  Aggregate  (cost=1699.25..1699.26 rows=1 width=8) (actual time=3.915..3.915 rows=1 loops=200)
+                 Buffers: local hit=89600
+                 ->  Seq Scan on b  (cost=0.00..1698.00 rows=500 width=0) (actual time=0.006..3.874 rows=500 loops=200)
+                       Filter: (engineer = u.id)
+                       Rows Removed by Filter: 99500
+                       Buffers: local hit=89600
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.370 ms
+ Execution Time: 784.885 ms
+(17 rows)
+
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=339862.64..339863.14 rows=200 width=12) (actual time=790.948..790.962 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=89601
+   ->  Seq Scan on staff u  (cost=0.00..339855.00 rows=200 width=12) (actual time=4.492..790.618 rows=200 loops=1)
+         Buffers: local hit=89601
+         SubPlan 1
+           ->  Aggregate  (cost=1699.25..1699.26 rows=1 width=8) (actual time=3.945..3.945 rows=1 loops=200)
+                 Buffers: local hit=89600
+                 ->  Seq Scan on b  (cost=0.00..1698.00 rows=500 width=0) (actual time=0.006..3.904 rows=500 loops=200)
+                       Filter: (engineer = u.id)
+                       Rows Removed by Filter: 99500
+                       Buffers: local hit=89600
+ Planning Time: 0.111 ms
+ Execution Time: 791.046 ms
+(15 rows)
+
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=339862.64..339863.14 rows=200 width=12) (actual time=900.285..900.295 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=89601
+   ->  Seq Scan on staff u  (cost=0.00..339855.00 rows=200 width=12) (actual time=4.949..899.898 rows=200 loops=1)
+         Buffers: local hit=89601
+         SubPlan 1
+           ->  Aggregate  (cost=1699.25..1699.26 rows=1 width=8) (actual time=4.489..4.489 rows=1 loops=200)
+                 Buffers: local hit=89600
+                 ->  Seq Scan on b  (cost=0.00..1698.00 rows=500 width=0) (actual time=0.007..4.439 rows=500 loops=200)
+                       Filter: (engineer = u.id)
+                       Rows Removed by Filter: 99500
+                       Buffers: local hit=89600
+ Planning Time: 0.124 ms
+ Execution Time: 900.380 ms
+(15 rows)
+
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=339862.64..339863.14 rows=200 width=12) (actual time=831.791..831.800 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=89601
+   ->  Seq Scan on staff u  (cost=0.00..339855.00 rows=200 width=12) (actual time=6.380..831.452 rows=200 loops=1)
+         Buffers: local hit=89601
+         SubPlan 1
+           ->  Aggregate  (cost=1699.25..1699.26 rows=1 width=8) (actual time=4.149..4.149 rows=1 loops=200)
+                 Buffers: local hit=89600
+                 ->  Seq Scan on b  (cost=0.00..1698.00 rows=500 width=0) (actual time=0.006..4.104 rows=500 loops=200)
+                       Filter: (engineer = u.id)
+                       Rows Removed by Filter: 99500
+                       Buffers: local hit=89600
+ Planning Time: 0.193 ms
+ Execution Time: 831.889 ms
+(15 rows)
+
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3338.14..3338.64 rows=200 width=12) (actual time=38.079..38.090 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=449
+   ->  HashAggregate  (cost=3328.50..3330.50 rows=200 width=12) (actual time=37.966..37.987 rows=200 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: local hit=449
+         ->  Hash Right Join  (cost=5.50..2828.50 rows=100000 width=8) (actual time=0.139..24.194 rows=100000 loops=1)
+               Hash Cond: (b.engineer = u.id)
+               Buffers: local hit=449
+               ->  Seq Scan on b  (cost=0.00..1448.00 rows=100000 width=8) (actual time=0.005..7.078 rows=100000 loops=1)
+                     Buffers: local hit=448
+               ->  Hash  (cost=3.00..3.00 rows=200 width=4) (actual time=0.063..0.064 rows=200 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                     Buffers: local hit=1
+                     ->  Seq Scan on staff u  (cost=0.00..3.00 rows=200 width=4) (actual time=0.011..0.023 rows=200 loops=1)
+                           Buffers: local hit=1
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.408 ms
+ Execution Time: 38.216 ms
+(22 rows)
+
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3338.14..3338.64 rows=200 width=12) (actual time=33.887..33.898 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=449
+   ->  HashAggregate  (cost=3328.50..3330.50 rows=200 width=12) (actual time=33.804..33.825 rows=200 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: local hit=449
+         ->  Hash Right Join  (cost=5.50..2828.50 rows=100000 width=8) (actual time=0.090..21.211 rows=100000 loops=1)
+               Hash Cond: (b.engineer = u.id)
+               Buffers: local hit=449
+               ->  Seq Scan on b  (cost=0.00..1448.00 rows=100000 width=8) (actual time=0.004..6.138 rows=100000 loops=1)
+                     Buffers: local hit=448
+               ->  Hash  (cost=3.00..3.00 rows=200 width=4) (actual time=0.064..0.065 rows=200 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                     Buffers: local hit=1
+                     ->  Seq Scan on staff u  (cost=0.00..3.00 rows=200 width=4) (actual time=0.013..0.023 rows=200 loops=1)
+                           Buffers: local hit=1
+ Planning Time: 0.160 ms
+ Execution Time: 34.040 ms
+(20 rows)
+
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3338.14..3338.64 rows=200 width=12) (actual time=31.670..31.680 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=449
+   ->  HashAggregate  (cost=3328.50..3330.50 rows=200 width=12) (actual time=31.596..31.614 rows=200 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: local hit=449
+         ->  Hash Right Join  (cost=5.50..2828.50 rows=100000 width=8) (actual time=0.062..19.735 rows=100000 loops=1)
+               Hash Cond: (b.engineer = u.id)
+               Buffers: local hit=449
+               ->  Seq Scan on b  (cost=0.00..1448.00 rows=100000 width=8) (actual time=0.003..5.610 rows=100000 loops=1)
+                     Buffers: local hit=448
+               ->  Hash  (cost=3.00..3.00 rows=200 width=4) (actual time=0.046..0.047 rows=200 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                     Buffers: local hit=1
+                     ->  Seq Scan on staff u  (cost=0.00..3.00 rows=200 width=4) (actual time=0.006..0.015 rows=200 loops=1)
+                           Buffers: local hit=1
+ Planning Time: 0.124 ms
+ Execution Time: 31.793 ms
+(20 rows)
+
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=3338.14..3338.64 rows=200 width=12) (actual time=32.278..32.289 rows=200 loops=1)
+   Sort Key: u.id
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: local hit=449
+   ->  HashAggregate  (cost=3328.50..3330.50 rows=200 width=12) (actual time=32.192..32.211 rows=200 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 48kB
+         Buffers: local hit=449
+         ->  Hash Right Join  (cost=5.50..2828.50 rows=100000 width=8) (actual time=0.086..20.301 rows=100000 loops=1)
+               Hash Cond: (b.engineer = u.id)
+               Buffers: local hit=449
+               ->  Seq Scan on b  (cost=0.00..1448.00 rows=100000 width=8) (actual time=0.005..5.687 rows=100000 loops=1)
+                     Buffers: local hit=448
+               ->  Hash  (cost=3.00..3.00 rows=200 width=4) (actual time=0.062..0.063 rows=200 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                     Buffers: local hit=1
+                     ->  Seq Scan on staff u  (cost=0.00..3.00 rows=200 width=4) (actual time=0.011..0.022 rows=200 loops=1)
+                           Buffers: local hit=1
+ Planning Time: 0.135 ms
+ Execution Time: 32.468 ms
+(20 rows)
+
+ROLLBACK

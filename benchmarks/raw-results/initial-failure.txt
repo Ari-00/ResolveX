@@ -1,0 +1,30 @@
+Anonymous denied True
+metrics 403 b''
+Traceback (most recent call last):
+  File "C:\Users\local-user\Documents\Codex\2026-12-19\new-chat\outputs\ResolveX\tests\e2e\verify.py", line 29, in <module>
+    check("Role dashboards",all('summary' in call(x,'metrics') for x in [a,e,login('engineer')]))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\Documents\Codex\2026-12-19\new-chat\outputs\ResolveX\tests\e2e\verify.py", line 29, in <genexpr>
+    check("Role dashboards",all('summary' in call(x,'metrics') for x in [a,e,login('engineer')]))
+                                             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\Documents\Codex\2026-12-19\new-chat\outputs\ResolveX\tests\e2e\verify.py", line 20, in call
+    with http.urlopen(req,timeout=15) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\local-user\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\local-user\AppData\Local\Programs\Python\Python312\Lib\urllib\request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: 

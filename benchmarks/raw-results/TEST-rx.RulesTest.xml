@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="rx.RulesTest" time="0.037" tests="12" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="unavailable" classname="rx.RulesTest" time="0.002" />
+  <testcase name="lifecycle" classname="rx.RulesTest" time="0.002" />
+  <testcase name="capacity" classname="rx.RulesTest" time="0.001" />
+  <testcase name="tie" classname="rx.RulesTest" time="0.0" />
+  <testcase name="load" classname="rx.RulesTest" time="0.001" />
+  <testcase name="empty" classname="rx.RulesTest" time="0.002" />
+  <testcase name="skill" classname="rx.RulesTest" time="0.0" />
+  <testcase name="evaluate" classname="rx.RulesTest" time="0.002">
+    <system-out>EVAL 4 0 1 5 932500
+</system-out>
+  </testcase>
+  <testcase name="simulate" classname="rx.RulesTest" time="0.015">
+    <system-out>SIM false 30 [15, 15, 15, 15]
+SIM true 60 [20, 20, 10, 10]
+</system-out>
+  </testcase>
+  <testcase name="fallback" classname="rx.RulesTest" time="0.001" />
+  <testcase name="priorities" classname="rx.RulesTest" time="0.0" />
+  <testcase name="neutral" classname="rx.RulesTest" time="0.0" />
+</testsuite>

@@ -1,0 +1,107 @@
+[
+  {
+    "name": "TLS with trusted local certificate",
+    "passed": true,
+    "ms": 10594.0
+  },
+  {
+    "name": "Production has no demo users",
+    "passed": true,
+    "ms": 266.0
+  },
+  {
+    "name": "Restricted database role",
+    "passed": true,
+    "ms": 312.0
+  },
+  {
+    "name": "Public schema documentation unavailable",
+    "passed": true,
+    "ms": 63.0
+  },
+  {
+    "name": "Production login and secure refresh attributes",
+    "passed": true,
+    "ms": 719.0
+  },
+  {
+    "name": "HSTS response over HTTPS",
+    "passed": true,
+    "ms": 0.0
+  },
+  {
+    "name": "JWT access over HTTPS",
+    "passed": true,
+    "ms": 453.0
+  },
+  {
+    "name": "Anonymous requests denied",
+    "passed": true,
+    "ms": 15.0
+  },
+  {
+    "name": "Clean PNG accepted with Windows Defender enabled",
+    "passed": true,
+    "ms": 594.0
+  },
+  {
+    "name": "Owner retrieves original PNG",
+    "passed": true,
+    "ms": 391.0
+  },
+  {
+    "name": "Cross-account download denied",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Owner cannot change priority",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Rejected change rolled back",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Unsent notice retained during outage",
+    "passed": true,
+    "ms": 2359.0
+  },
+  {
+    "name": "API remains available during broker outage",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Recovered publisher and consumer after restart",
+    "passed": true,
+    "ms": 31157.0
+  },
+  {
+    "name": "Mailpit received one notice",
+    "passed": true,
+    "ms": 0.0
+  },
+  {
+    "name": "Replay published",
+    "passed": true,
+    "ms": 1656.0
+  },
+  {
+    "name": "Committed replay does not duplicate mail",
+    "passed": true,
+    "ms": 4015.0
+  },
+  {
+    "name": "Quarantined SMTP event replayed by admin",
+    "passed": true,
+    "ms": 4985.0
+  },
+  {
+    "name": "SMTP commit fault recovered",
+    "passed": false,
+    "ms": 41094.0
+  }
+]

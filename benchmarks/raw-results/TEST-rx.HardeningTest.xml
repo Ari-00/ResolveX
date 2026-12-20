@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="rx.HardeningTest" time="0.26" tests="7" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="invalidPdf" classname="rx.HardeningTest" time="0.004" />
+  <testcase name="expiredJwt" classname="rx.HardeningTest" time="0.194" />
+  <testcase name="noDemoPassword" classname="rx.HardeningTest" time="0.002" />
+  <testcase name="productionAllowsRestrictedAccount" classname="rx.HardeningTest" time="0.003" />
+  <testcase name="invalidImage" classname="rx.HardeningTest" time="0.045" />
+  <testcase name="noInsecureCookies" classname="rx.HardeningTest" time="0.002" />
+  <testcase name="noPrivilegedUser" classname="rx.HardeningTest" time="0.002" />
+</testsuite>

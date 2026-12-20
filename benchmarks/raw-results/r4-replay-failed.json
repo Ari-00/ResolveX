@@ -1,0 +1,92 @@
+[
+  {
+    "name": "TLS with trusted local certificate",
+    "passed": true,
+    "ms": 8000.0
+  },
+  {
+    "name": "Production has no demo users",
+    "passed": true,
+    "ms": 172.0
+  },
+  {
+    "name": "Restricted database role",
+    "passed": true,
+    "ms": 156.0
+  },
+  {
+    "name": "Public schema documentation unavailable",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Production login and secure refresh attributes",
+    "passed": true,
+    "ms": 531.0
+  },
+  {
+    "name": "HSTS response over HTTPS",
+    "passed": true,
+    "ms": 0.0
+  },
+  {
+    "name": "JWT access over HTTPS",
+    "passed": true,
+    "ms": 375.0
+  },
+  {
+    "name": "Anonymous requests denied",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Clean PNG accepted with Windows Defender enabled",
+    "passed": true,
+    "ms": 516.0
+  },
+  {
+    "name": "Owner retrieves original PNG",
+    "passed": true,
+    "ms": 313.0
+  },
+  {
+    "name": "Cross-account download denied",
+    "passed": true,
+    "ms": 15.0
+  },
+  {
+    "name": "Owner cannot change priority",
+    "passed": true,
+    "ms": 63.0
+  },
+  {
+    "name": "Rejected change rolled back",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Unsent notice retained during outage",
+    "passed": true,
+    "ms": 3281.0
+  },
+  {
+    "name": "API remains available during broker outage",
+    "passed": true,
+    "ms": 31.0
+  },
+  {
+    "name": "Recovered publisher and consumer after restart",
+    "passed": true,
+    "ms": 29734.0
+  },
+  {
+    "name": "Mailpit received one notice",
+    "passed": true,
+    "ms": 16.0
+  },
+  {
+    "name": "Replay published",
+    "passed": false,
+    "ms": 21188.0
+  }
+]

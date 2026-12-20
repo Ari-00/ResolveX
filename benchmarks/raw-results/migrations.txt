@@ -1,0 +1,2 @@
+2026-12-19T09:35:53.494+05:30  INFO 24036 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.217s)
+2026-12-19T09:49:06.147+05:30  INFO 33504 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.076s)

@@ -1,0 +1,63 @@
+ Network rxtests4ee24bf9737b_default Creating 
+ Network rxtests4ee24bf9737b_default Created 
+ Container rxtests4ee24bf9737b-inbox-1 Creating 
+ Container rxtests4ee24bf9737b-db-1 Creating 
+ Container rxtests4ee24bf9737b-cache-1 Creating 
+ Container rxtests4ee24bf9737b-broker-1 Creating 
+ Container rxtests4ee24bf9737b-inbox-1 Created 
+ Container rxtests4ee24bf9737b-cache-1 Created 
+ Container rxtests4ee24bf9737b-broker-1 Created 
+ Container rxtests4ee24bf9737b-db-1 Created 
+ Container rxtests4ee24bf9737b-inbox-1 Starting 
+ Container rxtests4ee24bf9737b-cache-1 Starting 
+ Container rxtests4ee24bf9737b-broker-1 Starting 
+ Container rxtests4ee24bf9737b-db-1 Starting 
+ Container rxtests4ee24bf9737b-inbox-1 Started 
+ Container rxtests4ee24bf9737b-cache-1 Started 
+ Container rxtests4ee24bf9737b-broker-1 Started 
+ Container rxtests4ee24bf9737b-db-1 Started 
+ Container rxtests4ee24bf9737b-broker-1 Waiting 
+ Container rxtests4ee24bf9737b-inbox-1 Waiting 
+ Container rxtests4ee24bf9737b-cache-1 Waiting 
+ Container rxtests4ee24bf9737b-db-1 Waiting 
+ Container rxtests4ee24bf9737b-cache-1 Healthy 
+ Container rxtests4ee24bf9737b-inbox-1 Healthy 
+ Container rxtests4ee24bf9737b-db-1 Healthy 
+ Container rxtests4ee24bf9737b-broker-1 Healthy 
+Parallel retries and lost response reuse one ID True
+Conflicting retry rejected True
+Unavailable engineer cannot see pool True
+Minimal matching offers True
+Department and role restrictions True
+Distinct eligible sessions yield one winner and one conflict True
+Single owner and history with no loser access True
+Reopening without capacity returns to pool True
+Concurrent creations do not exceed 20 True
+Concurrent cluster produces one parent True
+Confirmation succeeds True
+All 25 records available in two pages True
+Stale selection after new link rejected True
+Concurrent administrator edits conflict True
+Partial resolution requires refreshed preview True
+Bulk resolution preserves prior outcome True
+Each linked request retains its own resolution event True
+SLA alerts reached engineer and admin True
+contention 18 passed
+ Container rxtests4ee24bf9737b-cache-1 Stopping 
+ Container rxtests4ee24bf9737b-inbox-1 Stopping 
+ Container rxtests4ee24bf9737b-db-1 Stopping 
+ Container rxtests4ee24bf9737b-broker-1 Stopping 
+ Container rxtests4ee24bf9737b-cache-1 Stopped 
+ Container rxtests4ee24bf9737b-cache-1 Removing 
+ Container rxtests4ee24bf9737b-cache-1 Removed 
+ Container rxtests4ee24bf9737b-db-1 Stopped 
+ Container rxtests4ee24bf9737b-db-1 Removing 
+ Container rxtests4ee24bf9737b-db-1 Removed 
+ Container rxtests4ee24bf9737b-inbox-1 Stopped 
+ Container rxtests4ee24bf9737b-inbox-1 Removing 
+ Container rxtests4ee24bf9737b-inbox-1 Removed 
+ Container rxtests4ee24bf9737b-broker-1 Stopped 
+ Container rxtests4ee24bf9737b-broker-1 Removing 
+ Container rxtests4ee24bf9737b-broker-1 Removed 
+ Network rxtests4ee24bf9737b_default Removing 
+ Network rxtests4ee24bf9737b_default Removed 

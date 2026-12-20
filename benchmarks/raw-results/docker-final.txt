@@ -1,0 +1,7 @@
+ Image rximage145bd769cd9b-api Built 
+ Image rximage145bd769cd9b-web Built 
+employee via Nginx True
+engineer via Nginx True
+admin via Nginx True
+Probe unavailable in regular demo True
+WebSocket upgrade through Nginx True

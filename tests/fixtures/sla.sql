@@ -1,0 +1,1 @@
+insert into tickets(title,description,category,department,priority,status,creator,engineer,created,started,deadline) values('Office Wi-Fi unavailable','Synthetic timer check','Network','IT',1,'ASSIGNED','employee@rx.test','engineer@rx.test',now()-interval '62 min',now()-interval '62 min',now()-interval '2 min') returning id;

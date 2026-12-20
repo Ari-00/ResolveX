@@ -1,0 +1,199 @@
+ID,Module,Scenario,Expected,Actual status,Elapsed ms,Evidence
+RX001,Database,warningBoundariesAndReopen,Assertion holds,PASSED,521.0,TEST-rx.DatabaseTest.xml
+RX002,Database,notificationIsAtomic,Assertion holds,PASSED,12.0,TEST-rx.DatabaseTest.xml
+RX003,Database,migrationsAndWeights,Assertion holds,PASSED,80.0,TEST-rx.DatabaseTest.xml
+RX004,Java,invalidPdf,Assertion holds,PASSED,4.0,TEST-rx.HardeningTest.xml
+RX005,Java,expiredJwt,Assertion holds,PASSED,194.0,TEST-rx.HardeningTest.xml
+RX006,Java,noDemoPassword,Assertion holds,PASSED,2.0,TEST-rx.HardeningTest.xml
+RX007,Java,productionAllowsRestrictedAccount,Assertion holds,PASSED,3.0,TEST-rx.HardeningTest.xml
+RX008,Java,invalidImage,Assertion holds,PASSED,45.0,TEST-rx.HardeningTest.xml
+RX009,Java,noInsecureCookies,Assertion holds,PASSED,2.0,TEST-rx.HardeningTest.xml
+RX010,Java,noPrivilegedUser,Assertion holds,PASSED,2.0,TEST-rx.HardeningTest.xml
+RX011,Java,customWeights,Assertion holds,PASSED,9.0,TEST-rx.ReliabilityTest.xml
+RX012,Java,productionKeyGuard,Assertion holds,PASSED,3.0,TEST-rx.ReliabilityTest.xml
+RX013,Java,duplicateMessageDoesNotEmail,Assertion holds,PASSED,981.0,TEST-rx.ReliabilityTest.xml
+RX014,Java,noAdminAccess,Assertion holds,PASSED,2.0,TEST-rx.ReliabilityTest.xml
+RX015,Java,offlineRedisFallsBack,Assertion holds,PASSED,188.0,TEST-rx.ReliabilityTest.xml
+RX016,Java,sourceThrottling,Assertion holds,PASSED,5.0,TEST-rx.RevisionTest.xml
+RX017,Java,csvFormula,Assertion holds,PASSED,3.0,TEST-rx.RevisionTest.xml
+RX018,Java,unavailable,Assertion holds,PASSED,2.0,TEST-rx.RulesTest.xml
+RX019,Java,lifecycle,Assertion holds,PASSED,2.0,TEST-rx.RulesTest.xml
+RX020,Java,capacity,Assertion holds,PASSED,1.0,TEST-rx.RulesTest.xml
+RX021,Java,tie,Assertion holds,PASSED,0.0,TEST-rx.RulesTest.xml
+RX022,Java,load,Assertion holds,PASSED,1.0,TEST-rx.RulesTest.xml
+RX023,Java,empty,Assertion holds,PASSED,2.0,TEST-rx.RulesTest.xml
+RX024,Java,skill,Assertion holds,PASSED,0.0,TEST-rx.RulesTest.xml
+RX025,Java,evaluate,Assertion holds,PASSED,2.0,TEST-rx.RulesTest.xml
+RX026,Java,simulate,Assertion holds,PASSED,15.0,TEST-rx.RulesTest.xml
+RX027,Java,fallback,Assertion holds,PASSED,1.0,TEST-rx.RulesTest.xml
+RX028,Java,priorities,Assertion holds,PASSED,0.0,TEST-rx.RulesTest.xml
+RX029,Java,neutral,Assertion holds,PASSED,0.0,TEST-rx.RulesTest.xml
+RX030,Java,refusesMissingScanner,Assertion holds,PASSED,3.0,TEST-rx.UploadScannerTest.xml
+RX031,Java,explicitOffDoesNotStartProcess,Assertion holds,PASSED,2.0,TEST-rx.UploadScannerTest.xml
+RX032,Java,rejectsRelativeCommands,Assertion holds,PASSED,2.0,TEST-rx.UploadScannerTest.xml
+RX033,React,reject invalid total,Assertion holds,PASSED,114.82,ui.json
+RX034,React,preserve version on save,Assertion holds,PASSED,22.3,ui.json
+RX035,React,opt out of email,Assertion holds,PASSED,14.72,ui.json
+RX036,React,key survives failed submission until edited or cleared,Assertion holds,PASSED,3.06,ui.json
+RX037,React,claim passes observed version,Assertion holds,PASSED,98.35,ui.json
+RX038,React,next page includes last five of 25,Assertion holds,PASSED,23.29,ui.json
+RX039,React,editing a second user clears stale skills and focuses role,Assertion holds,PASSED,51.32,ui.json
+RX040,React,Roster pages limit visible rows,Assertion holds,PASSED,54.18,ui.json
+RX041,React,Case-insensitive record filter,Assertion holds,PASSED,16.45,ui.json
+RX042,React,Empty roster,Assertion holds,PASSED,3.17,ui.json
+RX043,React,employee excludes audit,Assertion holds,PASSED,1.98,ui.json
+RX044,React,engineer queue,Assertion holds,PASSED,0.24,ui.json
+RX045,React,admin controls,Assertion holds,PASSED,0.2,ui.json
+RX046,React,empty results,Assertion holds,PASSED,24.56,ui.json
+RX047,React,ticket destination,Assertion holds,PASSED,84.38,ui.json
+RX048,live,Anonymous denied,Assertion holds,PASSED,93.0,live.json
+RX049,live,Role dashboards,Assertion holds,PASSED,953.0,live.json
+RX050,live,Audit restricted,Assertion holds,PASSED,47.0,live.json
+RX051,live,Duplicate submit returns original,Assertion holds,PASSED,266.0,live.json
+RX052,live,Ownership enforced,Assertion holds,PASSED,31.0,live.json
+RX053,live,Hardware skill selected,Assertion holds,PASSED,172.0,live.json
+RX054,live,Concurrent acceptance 200 and 409,Assertion holds,PASSED,94.0,live.json
+RX055,live,Internal notes excluded,Assertion holds,PASSED,94.0,live.json
+RX056,live,Resolution needs notes,Assertion holds,PASSED,46.0,live.json
+RX057,live,Resolved with notes,Assertion holds,PASSED,219.0,live.json
+RX058,live,Employee reopening,Assertion holds,PASSED,110.0,live.json
+RX059,live,Admin reassignment,Assertion holds,PASSED,125.0,live.json
+RX060,live,Five distinct reporters,Assertion holds,PASSED,937.0,live.json
+RX061,live,Bulk resolution,Assertion holds,PASSED,250.0,live.json
+RX062,live,desktop dashboard fits,Assertion holds,PASSED,5344.0,live.json
+RX063,live,mobile dashboard fits,Assertion holds,PASSED,1281.0,live.json
+RX064,live,Analytics CSV,Assertion holds,PASSED,391.0,live.json
+RX065,browser,Employee creates ticket in Chrome,Assertion holds,PASSED,1734.0,browser.json
+RX066,browser,Private attachment round trip,Assertion holds,PASSED,407.0,browser.json
+RX067,browser,Engineer accepts and resolves in Chrome,Assertion holds,PASSED,1500.0,browser.json
+RX068,browser,Reopen after session refresh,Assertion holds,PASSED,390.0,browser.json
+RX069,browser,desktop layout after mobile table fix,Assertion holds,PASSED,2156.0,browser.json
+RX070,browser,mobile layout after mobile table fix,Assertion holds,PASSED,1079.0,browser.json
+RX071,security,HttpOnly SameSite refresh cookie,Assertion holds,PASSED,406.0,security.json
+RX072,security,Refresh rotation,Assertion holds,PASSED,31.0,security.json
+RX073,security,Missing CSRF header denied,Assertion holds,PASSED,16.0,security.json
+RX074,security,Input validation,Assertion holds,PASSED,47.0,security.json
+RX075,security,File signature rejection,Assertion holds,PASSED,31.0,security.json
+RX076,security,Team management restricted,Assertion holds,PASSED,16.0,security.json
+RX077,security,Employee note rejected,Assertion holds,PASSED,47.0,security.json
+RX078,security,Logout revokes refresh,Assertion holds,PASSED,31.0,security.json
+RX079,security,Logout invalidates access token,Assertion holds,PASSED,0.0,security.json
+RX080,security,Login throttling,Assertion holds,PASSED,844.0,security.json
+RX081,security,Scheduled thresholds once each,Assertion holds,PASSED,15.0,security.json
+RX082,extras,Redis populated,Assertion holds,PASSED,563.0,extras.json
+RX083,extras,Catalog invalidation,Assertion holds,PASSED,265.0,extras.json
+RX084,extras,Outbox published and consumed,Assertion holds,PASSED,250.0,extras.json
+RX085,extras,Mailpit received mail,Assertion holds,PASSED,16.0,extras.json
+RX086,admin,Distinct employee cluster,Assertion holds,PASSED,1578.0,admin.json
+RX087,admin,Browser incident confirmation,Assertion holds,PASSED,1234.0,admin.json
+RX088,admin,Browser bulk resolution,Assertion holds,PASSED,235.0,admin.json
+RX089,admin,Roster search in browser,Assertion holds,PASSED,140.0,admin.json
+RX090,admin,Draft excluded from employee search,Assertion holds,PASSED,94.0,admin.json
+RX091,admin,Admin publishes engineer article,Assertion holds,PASSED,250.0,admin.json
+RX092,recovery,Admin provisions employee,Assertion holds,PASSED,391.0,recovery.json
+RX093,recovery,Recovery request accepted,Assertion holds,PASSED,109.0,recovery.json
+RX094,recovery,Reset code accepted once,Assertion holds,PASSED,141.0,recovery.json
+RX095,recovery,New password accepted,Assertion holds,PASSED,109.0,recovery.json
+RX096,recovery,Account epoch invalidates old JWT,Assertion holds,PASSED,47.0,recovery.json
+RX097,recovery,Prometheus off public port,Assertion holds,PASSED,32.0,recovery.json
+RX098,recovery,Management port exposes metrics,Assertion holds,PASSED,1171.0,recovery.json
+RX099,revision,Non-admin cannot set weights,Assertion holds,PASSED,563.0,revision.json
+RX100,revision,Require 100 percent total,Assertion holds,PASSED,0.0,revision.json
+RX101,revision,JPA version advanced,Assertion holds,PASSED,47.0,revision.json
+RX102,revision,Stale policy edit returns conflict,Assertion holds,PASSED,0.0,revision.json
+RX103,revision,Preferences saved,Assertion holds,PASSED,62.0,revision.json
+RX104,revision,Multiple skill persistence,Assertion holds,PASSED,47.0,revision.json
+RX105,revision,Invalid skill rolls back,Assertion holds,PASSED,47.0,revision.json
+RX106,revision,WebSocket authentication,Assertion holds,PASSED,891.0,revision.json
+RX107,revision,WebSocket recipient isolation,Assertion holds,PASSED,390.0,revision.json
+RX108,revision,Private note sends no employee signal,Assertion holds,PASSED,453.0,revision.json
+RX109,revision,Signature-only PNG rejected,Assertion holds,PASSED,16.0,revision.json
+RX110,revision,Correlation header present,Assertion holds,PASSED,16.0,revision.json
+RX111,revision,Socket closed after logout,Assertion holds,PASSED,4890.0,revision.json
+RX112,a11y,chrome WCAG scan sign in,Assertion holds,PASSED,125.0,a11y.json
+RX113,a11y,chrome WCAG scan overview,Assertion holds,PASSED,78.0,a11y.json
+RX114,a11y,chrome WCAG scan team,Assertion holds,PASSED,78.0,a11y.json
+RX115,a11y,chrome WCAG scan preferences,Assertion holds,PASSED,32.0,a11y.json
+RX116,a11y,msedge WCAG scan sign in,Assertion holds,PASSED,78.0,a11y.json
+RX117,a11y,msedge WCAG scan overview,Assertion holds,PASSED,78.0,a11y.json
+RX118,a11y,msedge WCAG scan team,Assertion holds,PASSED,63.0,a11y.json
+RX119,a11y,msedge WCAG scan preferences,Assertion holds,PASSED,16.0,a11y.json
+RX120,compose,employee via Nginx,Assertion holds,PASSED,8734.0,compose.json
+RX121,compose,engineer via Nginx,Assertion holds,PASSED,125.0,compose.json
+RX122,compose,admin via Nginx,Assertion holds,PASSED,156.0,compose.json
+RX123,compose,Probe unavailable in regular demo,Assertion holds,PASSED,16.0,compose.json
+RX124,compose,WebSocket upgrade through Nginx,Assertion holds,PASSED,781.0,compose.json
+RX125,compose,Roster edit loads correct identity,Assertion holds,PASSED,375.0,compose.json
+RX126,compose,Five reports share a suspected incident,Assertion holds,PASSED,828.0,compose.json
+RX127,compose,Rejection unlinks all individual reports,Assertion holds,PASSED,110.0,compose.json
+RX128,compose,Role change invalidates prior access,Assertion holds,PASSED,297.0,compose.json
+RX129,compose,Role change closes live session,Assertion holds,PASSED,1296.0,compose.json
+RX130,r4,Parallel retries and lost response reuse one ID,Assertion holds,PASSED,1421.0,r4.json
+RX131,r4,Conflicting retry rejected,Assertion holds,PASSED,16.0,r4.json
+RX132,r4,Unavailable engineer cannot see pool,Assertion holds,PASSED,16.0,r4.json
+RX133,r4,Minimal matching offers,Assertion holds,PASSED,250.0,r4.json
+RX134,r4,Department and role restrictions,Assertion holds,PASSED,47.0,r4.json
+RX135,r4,Distinct eligible sessions yield one winner and one conflict,Assertion holds,PASSED,31.0,r4.json
+RX136,r4,Single owner and history with no loser access,Assertion holds,PASSED,31.0,r4.json
+RX137,r4,Reopening without capacity returns to pool,Assertion holds,PASSED,281.0,r4.json
+RX138,r4,Concurrent creations do not exceed 20,Assertion holds,PASSED,594.0,r4.json
+RX139,r4,Concurrent cluster produces one parent,Assertion holds,PASSED,281.0,r4.json
+RX140,r4,Incident administrator notified,Assertion holds,PASSED,203.0,r4.json
+RX141,r4,Confirmation succeeds,Assertion holds,PASSED,1157.0,r4.json
+RX142,r4,All 25 records available in two pages,Assertion holds,PASSED,47.0,r4.json
+RX143,r4,Stale selection after new link rejected,Assertion holds,PASSED,62.0,r4.json
+RX144,r4,Concurrent administrator edits conflict,Assertion holds,PASSED,78.0,r4.json
+RX145,r4,Partial resolution requires refreshed preview,Assertion holds,PASSED,281.0,r4.json
+RX146,r4,Bulk resolution preserves prior outcome,Assertion holds,PASSED,234.0,r4.json
+RX147,r4,Each linked request retains its own resolution event,Assertion holds,PASSED,235.0,r4.json
+RX148,r4,SLA alerts reached engineer and admin,Assertion holds,PASSED,250.0,r4.json
+RX149,r4,Oversize JSON blocked,Assertion holds,PASSED,31.0,r4.json
+RX150,r4,Employee cannot inspect exhausted events,Assertion holds,PASSED,31.0,r4.json
+RX151,r4,Failed delivery list excludes bodies,Assertion holds,PASSED,297.0,r4.json
+RX152,r4,Replay restricted to admin,Assertion holds,PASSED,0.0,r4.json
+RX153,r4,Replay race returns one conflict,Assertion holds,PASSED,31.0,r4.json
+RX154,r4,Replay audit retained,Assertion holds,PASSED,250.0,r4.json
+RX155,r4,Ticket export escapes formula and excludes private notes,Assertion holds,PASSED,109.0,r4.json
+RX156,r4,Ticket CSV scoped to owner,Assertion holds,PASSED,16.0,r4.json
+RX157,r4,PDF is readable and scoped,Assertion holds,PASSED,1391.0,r4.json
+RX158,r4,Date filter enforced,Assertion holds,PASSED,31.0,r4.json
+RX159,r4,Source cap across synthetic accounts,Assertion holds,PASSED,1844.0,r4.json
+RX160,production,TLS with trusted local certificate,Assertion holds,PASSED,10094.0,production.json
+RX161,production,Production has no demo users,Assertion holds,PASSED,297.0,production.json
+RX162,production,Restricted database role,Assertion holds,PASSED,343.0,production.json
+RX163,production,Public schema documentation unavailable,Assertion holds,PASSED,94.0,production.json
+RX164,production,Production login and secure refresh attributes,Assertion holds,PASSED,969.0,production.json
+RX165,production,HSTS response over HTTPS,Assertion holds,PASSED,0.0,production.json
+RX166,production,JWT access over HTTPS,Assertion holds,PASSED,437.0,production.json
+RX167,production,Anonymous requests denied,Assertion holds,PASSED,47.0,production.json
+RX168,production,Clean PNG accepted with Windows Defender enabled,Assertion holds,PASSED,641.0,production.json
+RX169,production,Owner retrieves original PNG,Assertion holds,PASSED,390.0,production.json
+RX170,production,Cross-account download denied,Assertion holds,PASSED,31.0,production.json
+RX171,production,Owner cannot change priority,Assertion holds,PASSED,32.0,production.json
+RX172,production,Rejected change rolled back,Assertion holds,PASSED,31.0,production.json
+RX173,production,Unsent notice retained during outage,Assertion holds,PASSED,2359.0,production.json
+RX174,production,API remains available during broker outage,Assertion holds,PASSED,47.0,production.json
+RX175,production,Recovered publisher and consumer after restart,Assertion holds,PASSED,30109.0,production.json
+RX176,production,Mailpit received one notice,Assertion holds,PASSED,0.0,production.json
+RX177,production,Replay published,Assertion holds,PASSED,1610.0,production.json
+RX178,production,Committed replay does not duplicate mail,Assertion holds,PASSED,4000.0,production.json
+RX179,production,SMTP commit fault recovered,Assertion holds,PASSED,3625.0,production.json
+RX180,production,Deferred trigger ran on retry,Assertion holds,PASSED,203.0,production.json
+RX181,production,SMTP gap observed before successful commit,Assertion holds,PASSED,0.0,production.json
+RX182,production,Override without reason rejected,Assertion holds,PASSED,859.0,production.json
+RX183,production,Priority override changes deadline,Assertion holds,PASSED,110.0,production.json
+RX184,production,Override audit records reason,Assertion holds,PASSED,15.0,production.json
+RX185,production,Admin assigns unowned request,Assertion holds,PASSED,47.0,production.json
+RX186,production,Cannot resolve before acceptance,Assertion holds,PASSED,63.0,production.json
+RX187,production,Assigned engineer starts work,Assertion holds,PASSED,47.0,production.json
+RX188,production,Engineer resolves request,Assertion holds,PASSED,62.0,production.json
+RX189,production,Invalid satisfaction score rejected,Assertion holds,PASSED,63.0,production.json
+RX190,production,Feedback recorded in analytics,Assertion holds,PASSED,93.0,production.json
+RX191,production,Reopening after seven days rejected,Assertion holds,PASSED,328.0,production.json
+RX192,production,Owner closes request,Assertion holds,PASSED,78.0,production.json
+RX193,production,Closed ticket is terminal,Assertion holds,PASSED,63.0,production.json
+RX194,observability,Grafana database healthy,Assertion holds,PASSED,22047.0,observability.json
+RX195,observability,11 provisioned panels,Assertion holds,PASSED,31.0,observability.json
+RX196,observability,resolvex scrape healthy,Assertion holds,PASSED,15.0,observability.json
+RX197,observability,broker scrape healthy,Assertion holds,PASSED,16.0,observability.json
+RX198,observability,Dashboard rendered in Chrome,Assertion holds,PASSED,7500.0,observability.json

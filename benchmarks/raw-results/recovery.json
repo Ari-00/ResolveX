@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Admin provisions employee",
+    "passed": true,
+    "ms": 391.0
+  },
+  {
+    "name": "Recovery request accepted",
+    "passed": true,
+    "ms": 109.0
+  },
+  {
+    "name": "Reset code accepted once",
+    "passed": true,
+    "ms": 141.0
+  },
+  {
+    "name": "New password accepted",
+    "passed": true,
+    "ms": 109.0
+  },
+  {
+    "name": "Account epoch invalidates old JWT",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Prometheus off public port",
+    "passed": true,
+    "ms": 32.0
+  },
+  {
+    "name": "Management port exposes metrics",
+    "passed": true,
+    "ms": 1171.0
+  }
+]
