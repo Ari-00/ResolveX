@@ -82,3 +82,20 @@ Run python tests/e2e/image_check.py separately for the container build. The prod
 The isolated image test adds five checks to the five CI smoke checks. It uses a temporary Docker project, signs into the built frontend and checks the roster editor, incident rejection and revocation of a live session. The local CI check reads the workflow YAML and inspects the cleanup condition and permissions. It does not emulate a hosted runner. Screenshots from earlier attempts are not available for every failure. Raw browser traces can contain tokens and are excluded from the release.
 
 For dashboard verification, run python tests/e2e/panels.py separately. It derives an isolated Compose file, removes published infrastructure ports and persistent application storage, then provisions Grafana on a temporary loopback address. The simple synthetic traffic is limited to login and profile reads. Query success and the presence of a usable sample are separate observations. The 5xx series may be empty on a clean run.
+
+## Revision 5 run order
+
+Check available RAM, disk, CPU, free loopback ports and Docker first. Run each heavy step alone. From the root use the earlier Java and UI commands, then the production fixture and isolated suite. Regenerate JaCoCo CSV and XML before the performance suite. Preserve the R4 release separately. Run the following in PowerShell after the Java build.
+
+```powershell
+javac -cp backend/target/classes -d backend/target/test-classes benchmarks/scripts/Fifth.java
+java -cp 'backend/target/classes;backend/target/test-classes' rx.Fifth
+$env:RX_K6 = (Get-Command k6).Source
+$env:RX_LADDER = '1'
+python tests/e2e/isolated.py
+Remove-Item Env:RX_LADDER
+python tests/e2e/image_check.py
+python tests/e2e/panels.py
+```
+
+Review the JSON assertions and workload gates. Preserve unmodified raw outputs privately before sanitization. Run python scripts/reporting/sanitize.py, python scripts/reporting/report.py, scripts/reporting/render.ps1, python scripts/reporting/package.py and python scripts/reporting/verify_bundle.py in sequence. Inspect every page after export. Current summary results require the full evidence set. The R4 and R5 perf files are intentionally separate.

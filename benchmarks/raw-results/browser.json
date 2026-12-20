@@ -2,31 +2,56 @@
   {
     "name": "Employee creates ticket in Chrome",
     "passed": true,
-    "ms": 1734.0
+    "ms": 3797.0
   },
   {
     "name": "Private attachment round trip",
     "passed": true,
-    "ms": 407.0
+    "ms": 1218.0
+  },
+  {
+    "name": "Escape restores workflow focus",
+    "passed": true,
+    "ms": 2110.0
   },
   {
     "name": "Engineer accepts and resolves in Chrome",
     "passed": true,
-    "ms": 1500.0
+    "ms": 562.0
   },
   {
     "name": "Reopen after session refresh",
     "passed": true,
-    "ms": 390.0
+    "ms": 860.0
   },
   {
     "name": "desktop layout after mobile table fix",
     "passed": true,
-    "ms": 2156.0
+    "ms": 3203.0
   },
   {
     "name": "mobile layout after mobile table fix",
     "passed": true,
-    "ms": 1079.0
+    "ms": 1172.0
+  },
+  {
+    "name": "small layout after mobile table fix",
+    "passed": true,
+    "ms": 1218.0
+  },
+  {
+    "name": "tablet layout after mobile table fix",
+    "passed": true,
+    "ms": 1235.0
+  },
+  {
+    "name": "laptop layout after mobile table fix",
+    "passed": true,
+    "ms": 1281.0
+  },
+  {
+    "name": "wide layout after mobile table fix",
+    "passed": true,
+    "ms": 1344.0
   }
 ]

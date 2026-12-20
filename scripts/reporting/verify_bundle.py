@@ -6,7 +6,7 @@ from docx import Document
 import pymupdf
 
 project=Path.cwd()
-bundle=project.parent/'ResolveX-Revision-4.zip'
+bundle=project.parent/'ResolveX-Revision-5.zip'
 def require(test,message):
  if not test:raise RuntimeError(message)
 with zipfile.ZipFile(bundle) as z:
@@ -16,7 +16,7 @@ with zipfile.ZipFile(bundle) as z:
  for directory,dirs,files in __import__('os').walk(project):
   dirs[:]=[d for d in dirs if d not in {'node_modules','dist','target','.git','__pycache__'}]
   for file in files:
-   if file.endswith(('.log','.tmp','.key','.pem','.p12','.jks','.pfx')) or (file.startswith(('~$','.env')) and file!='.env.example'):continue
+   if file.endswith(('.log','.tmp','.key','.pem','.p12','.jks','.pfx','.exec','.crt','.keystore','.zip')) or (file.startswith(('~$','.env')) and file!='.env.example'):continue
    expected.add((Path(directory)/file).relative_to(project.parent).as_posix())
  require(set(paths)==expected,'Missing or extra release files')
  require(len(paths)==len(set(paths)),'Duplicate archive members')
@@ -51,20 +51,20 @@ with zipfile.ZipFile(bundle) as z:
  toc=next(t for t in doc.tables if t.cell(0,0).text=='Page')
  require([int(r.cells[0].text) for r in toc.rows[1:]]==list(range(2,len(pdf)+1)),'PDF and contents differ')
  workloads=list(csv.DictReader(io.StringIO(z.read('ResolveX/docs/reports/workload-appendix.csv').decode())))
- require(len(workloads)==sum('/mixed4-' in f and f.endswith('.json') for f in paths),'Workload count')
+ require(len(workloads)==sum('/mixed5-' in f and f.endswith('.json') and not f.endswith('-drain.json') for f in paths),'Workload count')
  for row in workloads:
-  prefix='ResolveX/benchmarks/raw-results/mixed4-'+row['target']
+  prefix='ResolveX/benchmarks/raw-results/mixed5-'+row['target']
   m=json.loads(z.read(prefix+'.json'))['metrics']
   require(int(row['requests'])==m['http_reqs']['count'] and int(row['complete'])==m.get('completed',{}).get('count',0),'Workload totals')
   require(float(row['http_p95_ms'])==m['http_req_duration']['p(95)'],'Stale p95')
   trace=list(csv.DictReader(io.StringIO(z.read(prefix+'.csv').decode())))
   if trace:require(float(row['peak_outstanding'])==max(float(r['outstanding']) for r in trace),'Backlog peak')
-  gate=m['vus']['max']>=int(row['target']) and m['http_req_duration']['p(95)']<600 and m['http_req_failed']['value']<.01 and m['workflow_errors']['value']<.01
+  gate=m['vus']['max']>=int(row['target']) and m['http_req_duration']['p(95)']<{5:150,25:250,50:400,100:600}[int(row['target'])] and m['http_req_failed']['value']<.01 and m['workflow_errors']['value']<.01
   require(row['status']==('PASSED' if gate else 'FAILED'),'Incorrect load assessment')
  for f in paths:
-  if '/mixed4-' in f and f.endswith('.json'):
+  if '/mixed5-' in f and f.endswith('.json') and not f.endswith('-drain.json'):
    require(str(json.loads(z.read(f))['metrics']['http_reqs']['count']) in artifact('md').decode(),'Missing mixed results')
- for section in ['Executive summary','Incident detection','Conclusion','Revision 4']:
+ for section in ['Executive summary','Incident detection','Conclusion','Revision 5']:
   require(any(section.lower() in p.get_text().lower() for p in pdf),'Missing report section '+section)
  for label,n in [('stress',250),('stretch',500)]:
   base='ResolveX/benchmarks/raw-results/'+label

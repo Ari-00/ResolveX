@@ -48,7 +48,7 @@ class DeliveryRecovery {
     );
   }
 
-  record Replay(String reason, Integer replays) {}
+  record Replay(String reason, Integer replays, Boolean confirmedMissing) {}
 
   @Transactional
   @PostMapping("/{id}")
@@ -67,9 +67,9 @@ class DeliveryRecovery {
     );
     Desk.check(
       db.update(
-        "update outbox_events set sent=null,failed_at=null,failure_stage=null,attempts=0,next_attempt=now(),replay_count=replay_count+1 where id=? and replay_count=? and consumed is null and failed_at is not null",
+        "update outbox_events set sent=null,sending_at=null,failed_at=null,failure_stage=null,attempts=0,next_attempt=now(),replay_count=replay_count+1 where id=? and replay_count=? and consumed is null and failed_at is not null and (sending_at is null or ?)",
         id,
-        body.replays()
+        body.replays(), Boolean.TRUE.equals(body.confirmedMissing())
       ) == 1,
       409
     );
@@ -78,5 +78,14 @@ class DeliveryRecovery {
       u.email(),
       "Replay notification " + id + " " + body.reason().strip()
     );
+  }
+
+  @Transactional
+  @PostMapping("/{id}/acknowledge")
+  void acknowledge(@AuthenticationPrincipal Jwt jwt,@PathVariable long id,@RequestBody Replay body) {
+    var u=access.requireAdmin(jwt);
+    Desk.check(body.reason()!=null && !body.reason().isBlank() && body.reason().length()<=256 && body.replays()!=null,400);
+    Desk.check(db.update("update outbox_events set consumed=now(),sending_at=null,failed_at=null,failure_stage=null where id=? and replay_count=? and failure_stage='UNCERTAIN' and consumed is null",id,body.replays())==1,409);
+    db.update("insert into audit(actor,action) values(?,?)",u.email(),"Confirmed delivery "+id+" "+body.reason().strip());
   }
 }

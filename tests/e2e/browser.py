@@ -43,6 +43,9 @@ with sync_playwright() as p:
  engineer.get_by_text('Assigned tickets',exact=True).click()
  engineer.get_by_text(title).click()
  engineer.get_by_role('button',name='IN_PROGRESS').click()
+ engineer.keyboard.press('Escape')
+ result('Escape restores workflow focus',engineer.get_by_role('button',name='IN_PROGRESS').evaluate('e=>document.activeElement===e'))
+ engineer.keyboard.press('Enter')
  engineer.get_by_role('button',name='Confirm status').click()
  engineer.get_by_role('button',name='RESOLVED').click()
  engineer.get_by_label('Resolution notes').fill('Fixed after cable replacement')
@@ -56,7 +59,7 @@ with sync_playwright() as p:
  page.get_by_text('REOPENED',exact=True).first.wait_for()
  result('Reopen after session refresh',True)
  admin=account('admin')
- for name,w in [('desktop',1440),('mobile',390)]:
+ for name,w in [('desktop',1440),('mobile',390),('small',360),('tablet',768),('laptop',1366),('wide',1920)]:
   admin.set_viewport_size(dict(width=w,height=920))
   admin.wait_for_timeout(1000)
   admin.screenshot(path='docs/screenshots/'+name+'.png',full_page=True)

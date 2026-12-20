@@ -1098,13 +1098,23 @@ function App() {
                 <>
                   <Failures
                     rows={failures.data}
-                    retry={(f, reason) =>
+                    retry={(f, reason, decision) =>
                       run(async () => {
-                        await api.post("/delivery-failures/" + f.id, {
-                          reason,
-                          replays: f.replays,
-                        });
-                        say("Delivery queued");
+                        await api.post(
+                          "/delivery-failures/" +
+                            f.id +
+                            (decision === "received" ? "/acknowledge" : ""),
+                          {
+                            confirmedMissing: decision === "missing",
+                            reason,
+                            replays: f.replays,
+                          },
+                        );
+                        say(
+                          decision === "received"
+                            ? "Delivery acknowledged"
+                            : "Delivery queued",
+                        );
                       })
                     }
                   />

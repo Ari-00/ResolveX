@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="rx.FifthTest" time="0.041" tests="7" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="synonym" classname="rx.FifthTest" time="0.01" />
+  <testcase name="intent" classname="rx.FifthTest" time="0.002" />
+  <testcase name="codes" classname="rx.FifthTest" time="0.006" />
+  <testcase name="empty" classname="rx.FifthTest" time="0.004" />
+  <testcase name="negation" classname="rx.FifthTest" time="0.001" />
+  <testcase name="bilingual" classname="rx.FifthTest" time="0.001" />
+  <testcase name="location" classname="rx.FifthTest" time="0.004" />
+</testsuite>

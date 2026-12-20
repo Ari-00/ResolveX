@@ -1,1 +1,1 @@
-{"yaml": "parsed", "steps": 11, "permissions": {"contents": "read"}, "cleanup": "always", "hosted": "NOT RUN"}
+{"steps": 11, "permissions": {"contents": "read"}, "cleanup": "always", "hosted": "NOT RUN", "packages": 376, "integrity": 376}

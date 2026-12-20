@@ -2,62 +2,62 @@
   {
     "name": "Parallel retries and lost response reuse one ID",
     "passed": true,
-    "ms": 1421.0
+    "ms": 2563.0
   },
   {
     "name": "Conflicting retry rejected",
     "passed": true,
-    "ms": 16.0
+    "ms": 47.0
   },
   {
     "name": "Unavailable engineer cannot see pool",
     "passed": true,
-    "ms": 16.0
+    "ms": 31.0
   },
   {
     "name": "Minimal matching offers",
     "passed": true,
-    "ms": 250.0
+    "ms": 734.0
   },
   {
     "name": "Department and role restrictions",
     "passed": true,
-    "ms": 47.0
+    "ms": 94.0
   },
   {
     "name": "Distinct eligible sessions yield one winner and one conflict",
     "passed": true,
-    "ms": 31.0
+    "ms": 47.0
   },
   {
     "name": "Single owner and history with no loser access",
     "passed": true,
-    "ms": 31.0
+    "ms": 62.0
   },
   {
     "name": "Reopening without capacity returns to pool",
     "passed": true,
-    "ms": 281.0
+    "ms": 672.0
   },
   {
     "name": "Concurrent creations do not exceed 20",
     "passed": true,
-    "ms": 594.0
+    "ms": 1047.0
   },
   {
     "name": "Concurrent cluster produces one parent",
     "passed": true,
-    "ms": 281.0
+    "ms": 297.0
   },
   {
     "name": "Incident administrator notified",
     "passed": true,
-    "ms": 203.0
+    "ms": 453.0
   },
   {
     "name": "Confirmation succeeds",
     "passed": true,
-    "ms": 1157.0
+    "ms": 1515.0
   },
   {
     "name": "All 25 records available in two pages",
@@ -67,7 +67,7 @@
   {
     "name": "Stale selection after new link rejected",
     "passed": true,
-    "ms": 62.0
+    "ms": 125.0
   },
   {
     "name": "Concurrent administrator edits conflict",
@@ -77,57 +77,57 @@
   {
     "name": "Partial resolution requires refreshed preview",
     "passed": true,
-    "ms": 281.0
+    "ms": 469.0
   },
   {
     "name": "Bulk resolution preserves prior outcome",
     "passed": true,
-    "ms": 234.0
+    "ms": 281.0
   },
   {
     "name": "Each linked request retains its own resolution event",
     "passed": true,
-    "ms": 235.0
+    "ms": 781.0
   },
   {
     "name": "SLA alerts reached engineer and admin",
     "passed": true,
-    "ms": 250.0
+    "ms": 797.0
   },
   {
     "name": "Oversize JSON blocked",
     "passed": true,
-    "ms": 31.0
+    "ms": 109.0
   },
   {
     "name": "Employee cannot inspect exhausted events",
     "passed": true,
-    "ms": 31.0
+    "ms": 32.0
   },
   {
     "name": "Failed delivery list excludes bodies",
     "passed": true,
-    "ms": 297.0
+    "ms": 484.0
   },
   {
     "name": "Replay restricted to admin",
     "passed": true,
-    "ms": 0.0
+    "ms": 15.0
   },
   {
     "name": "Replay race returns one conflict",
     "passed": true,
-    "ms": 31.0
+    "ms": 16.0
   },
   {
     "name": "Replay audit retained",
     "passed": true,
-    "ms": 250.0
+    "ms": 422.0
   },
   {
     "name": "Ticket export escapes formula and excludes private notes",
     "passed": true,
-    "ms": 109.0
+    "ms": 94.0
   },
   {
     "name": "Ticket CSV scoped to owner",
@@ -137,7 +137,7 @@
   {
     "name": "PDF is readable and scoped",
     "passed": true,
-    "ms": 1391.0
+    "ms": 1734.0
   },
   {
     "name": "Date filter enforced",
@@ -147,6 +147,6 @@
   {
     "name": "Source cap across synthetic accounts",
     "passed": true,
-    "ms": 1844.0
+    "ms": 5516.0
   }
 ]

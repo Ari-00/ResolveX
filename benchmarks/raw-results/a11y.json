@@ -2,41 +2,41 @@
   {
     "name": "chrome WCAG scan sign in",
     "passed": true,
-    "ms": 125.0
+    "ms": 141.0
   },
   {
     "name": "chrome WCAG scan overview",
     "passed": true,
-    "ms": 78.0
+    "ms": 235.0
   },
   {
     "name": "chrome WCAG scan team",
     "passed": true,
-    "ms": 78.0
+    "ms": 282.0
   },
   {
     "name": "chrome WCAG scan preferences",
     "passed": true,
-    "ms": 32.0
+    "ms": 62.0
   },
   {
     "name": "msedge WCAG scan sign in",
     "passed": true,
-    "ms": 78.0
+    "ms": 125.0
   },
   {
     "name": "msedge WCAG scan overview",
     "passed": true,
-    "ms": 78.0
+    "ms": 266.0
   },
   {
     "name": "msedge WCAG scan team",
     "passed": true,
-    "ms": 63.0
+    "ms": 265.0
   },
   {
     "name": "msedge WCAG scan preferences",
     "passed": true,
-    "ms": 16.0
+    "ms": 94.0
   }
 ]

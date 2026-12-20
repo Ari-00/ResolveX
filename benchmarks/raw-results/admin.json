@@ -2,31 +2,31 @@
   {
     "name": "Distinct employee cluster",
     "passed": true,
-    "ms": 1578.0
+    "ms": 4234.0
   },
   {
     "name": "Browser incident confirmation",
     "passed": true,
-    "ms": 1234.0
+    "ms": 2469.0
   },
   {
     "name": "Browser bulk resolution",
     "passed": true,
-    "ms": 235.0
+    "ms": 390.0
   },
   {
     "name": "Roster search in browser",
     "passed": true,
-    "ms": 140.0
+    "ms": 235.0
   },
   {
     "name": "Draft excluded from employee search",
     "passed": true,
-    "ms": 94.0
+    "ms": 219.0
   },
   {
     "name": "Admin publishes engineer article",
     "passed": true,
-    "ms": 250.0
+    "ms": 328.0
   }
 ]

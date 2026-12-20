@@ -2,27 +2,27 @@
   {
     "name": "TLS with trusted local certificate",
     "passed": true,
-    "ms": 10094.0
+    "ms": 20843.0
   },
   {
     "name": "Production has no demo users",
     "passed": true,
-    "ms": 297.0
+    "ms": 454.0
   },
   {
     "name": "Restricted database role",
     "passed": true,
-    "ms": 343.0
+    "ms": 468.0
   },
   {
     "name": "Public schema documentation unavailable",
     "passed": true,
-    "ms": 94.0
+    "ms": 125.0
   },
   {
     "name": "Production login and secure refresh attributes",
     "passed": true,
-    "ms": 969.0
+    "ms": 1563.0
   },
   {
     "name": "HSTS response over HTTPS",
@@ -32,7 +32,7 @@
   {
     "name": "JWT access over HTTPS",
     "passed": true,
-    "ms": 437.0
+    "ms": 1140.0
   },
   {
     "name": "Anonymous requests denied",
@@ -42,12 +42,12 @@
   {
     "name": "Clean PNG accepted with Windows Defender enabled",
     "passed": true,
-    "ms": 641.0
+    "ms": 1594.0
   },
   {
     "name": "Owner retrieves original PNG",
     "passed": true,
-    "ms": 390.0
+    "ms": 844.0
   },
   {
     "name": "Cross-account download denied",
@@ -57,17 +57,17 @@
   {
     "name": "Owner cannot change priority",
     "passed": true,
-    "ms": 32.0
+    "ms": 63.0
   },
   {
     "name": "Rejected change rolled back",
     "passed": true,
-    "ms": 31.0
+    "ms": 46.0
   },
   {
     "name": "Unsent notice retained during outage",
     "passed": true,
-    "ms": 2359.0
+    "ms": 1860.0
   },
   {
     "name": "API remains available during broker outage",
@@ -77,87 +77,107 @@
   {
     "name": "Recovered publisher and consumer after restart",
     "passed": true,
-    "ms": 30109.0
+    "ms": 30828.0
   },
   {
     "name": "Mailpit received one notice",
     "passed": true,
-    "ms": 0.0
+    "ms": 15.0
   },
   {
     "name": "Replay published",
     "passed": true,
-    "ms": 1610.0
+    "ms": 829.0
   },
   {
     "name": "Committed replay does not duplicate mail",
     "passed": true,
-    "ms": 4000.0
+    "ms": 4015.0
+  },
+  {
+    "name": "SMTP uncertainty held after rollback",
+    "passed": true,
+    "ms": 1735.0
+  },
+  {
+    "name": "Unreviewed mail replay denied",
+    "passed": true,
+    "ms": 718.0
+  },
+  {
+    "name": "Acknowledge accepted message without replay",
+    "passed": true,
+    "ms": 47.0
+  },
+  {
+    "name": "Stale acknowledgment denied",
+    "passed": true,
+    "ms": 31.0
   },
   {
     "name": "SMTP commit fault recovered",
     "passed": true,
-    "ms": 3625.0
+    "ms": 469.0
   },
   {
-    "name": "Deferred trigger ran on retry",
+    "name": "Deferred trigger reran on acknowledgment",
     "passed": true,
-    "ms": 203.0
+    "ms": 422.0
   },
   {
-    "name": "SMTP gap observed before successful commit",
+    "name": "No duplicate after manual reconciliation",
     "passed": true,
     "ms": 0.0
   },
   {
     "name": "Override without reason rejected",
     "passed": true,
-    "ms": 859.0
+    "ms": 2343.0
   },
   {
     "name": "Priority override changes deadline",
     "passed": true,
-    "ms": 110.0
+    "ms": 125.0
   },
   {
     "name": "Override audit records reason",
     "passed": true,
-    "ms": 15.0
+    "ms": 31.0
   },
   {
     "name": "Admin assigns unowned request",
     "passed": true,
-    "ms": 47.0
+    "ms": 110.0
   },
   {
     "name": "Cannot resolve before acceptance",
     "passed": true,
-    "ms": 63.0
+    "ms": 78.0
   },
   {
     "name": "Assigned engineer starts work",
     "passed": true,
-    "ms": 47.0
+    "ms": 94.0
   },
   {
     "name": "Engineer resolves request",
     "passed": true,
-    "ms": 62.0
+    "ms": 78.0
   },
   {
     "name": "Invalid satisfaction score rejected",
     "passed": true,
-    "ms": 63.0
+    "ms": 62.0
   },
   {
     "name": "Feedback recorded in analytics",
     "passed": true,
-    "ms": 93.0
+    "ms": 125.0
   },
   {
     "name": "Reopening after seven days rejected",
     "passed": true,
-    "ms": 328.0
+    "ms": 500.0
   },
   {
     "name": "Owner closes request",
@@ -167,6 +187,6 @@
   {
     "name": "Closed ticket is terminal",
     "passed": true,
-    "ms": 63.0
+    "ms": 94.0
   }
 ]

@@ -47,3 +47,7 @@ For a quarantined event with zero prior replays, an administrator can send the f
 ```
 
 A stale replay returns 409. Re-read the status and audit trail before another action.
+
+## Revision 5 delivery reconciliation
+
+For UNCERTAIN mail, compare the stable notification number with the recipient mailbox or SMTP operator's record. If receipt is established, POST /api/v1/delivery-failures/{id}/acknowledge with reason and current replays. If absence is confirmed, the existing retry endpoint additionally requires confirmedMissing set to true. Leave unresolved uncertainty pending. Both decisions require admin authorization. Stale actions return HTTP 409. Never paste message contents or credentials into the reason.

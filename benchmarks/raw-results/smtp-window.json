@@ -1,1 +1,1 @@
-{"initialState": "done", "mailCopies": 2, "failuresInjected": 1}
+{"initialState": "failed", "mailCopies": 1, "failuresInjected": 1}

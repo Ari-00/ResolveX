@@ -94,10 +94,9 @@ class Automation {
       dept
     );
     var weights = routing.current();
+    var details=new ArrayList<String>();
     for (var c : pool)
-      history(
-        id,
-        "Routing",
+      details.add(
         "Candidate " +
           c.email() +
           " | skill=" +
@@ -112,9 +111,9 @@ class Automation {
           weights.score(c) +
           " eligible=" +
           (c.available() && c.load() < 20) +
-          " | ties: lower load, then email",
-        true
+          " | ties: lower load, then email"
       );
+    if (!details.isEmpty()) history(id,"Routing",String.join("\n",details),true);
     Rules.choose(pool, weights).ifPresentOrElse(
       c -> {
         db.update(
@@ -139,6 +138,7 @@ class Automation {
   }
 
   void correlate(String title, String category) {
+    var anchor=Rules.features(title);
     var group = db
       .queryForList(
         "select t.id,t.title,creator,incident,priority,i.state from tickets t left join incidents i on i.id=t.incident where t.category=? and resolved is null and t.created>=now()-? * interval '1 minute' order by t.created,t.id",
@@ -147,7 +147,7 @@ class Automation {
       )
       .stream()
       .filter(
-        t -> Rules.similarity(title, (String) t.get("title")) >= threshold
+        t -> Rules.similarity(anchor, Rules.features((String) t.get("title"))) >= threshold
       )
       .toList();
     Integer parent = group

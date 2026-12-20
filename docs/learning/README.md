@@ -1,0 +1,17 @@
+# ResolveX in 15 days
+Use the working source in the project root. Study one lesson at a time. Do the exercise before opening the answers.
+1. [Project workflow](Day-01.md)
+2. [Find the source](Day-02.md)
+3. [React and TypeScript](Day-03.md)
+4. [Java and Spring](Day-04.md)
+5. [REST requests](Day-05.md)
+6. [PostgreSQL](Day-06.md)
+7. [Login and roles](Day-07.md)
+8. [Ticket lifecycle](Day-08.md)
+9. [Routing algorithm](Day-09.md)
+10. [Grouping incidents](Day-10.md)
+11. [SLA and concurrency](Day-11.md)
+12. [Messaging](Day-12.md)
+13. [Deployment and monitoring](Day-13.md)
+14. [Performance testing](Day-14.md)
+15. [Demo rehearsal](Day-15.md)

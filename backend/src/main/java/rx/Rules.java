@@ -71,11 +71,42 @@ final class Rules {
       .collect(Collectors.toSet());
   }
 
-  static double similarity(String a, String b) {
+  static double baseline(String a, String b) {
     var x = words(a);
     var y = words(b);
     double denom = Math.sqrt(x.size() * y.size());
     x.retainAll(y);
     return denom == 0 ? 0 : x.size() / denom;
+  }
+
+  // Normalize common service and symptom variants. Keep location and error identifiers.
+  private static final Map<String,String> terms=Map.ofEntries(
+    Map.entry("wireless","wifi"),Map.entry("mail","email"),Map.entry("eastern","east"),
+    Map.entry("western","west"),Map.entry("late","delayed"),Map.entry("delay","delayed"),
+    Map.entry("unreachable","offline"),Map.entry("unavailable","offline"),Map.entry("down","offline"),
+    Map.entry("failure","failed"),Map.entry("fails","failed"),Map.entry("failing","failed"),
+    Map.entry("disconnects","dropping"),Map.entry("disconnecting","dropping"),
+    Map.entry("stuck","jam"),Map.entry("jammed","jam"),Map.entry("print","printer"),
+    Map.entry("nahi","not"),Map.entry("nahin","not"),Map.entry("nhi","not"),
+    Map.entry("slowly","slow"),Map.entry("sluggish","slow"),Map.entry("signin","login")
+  );
+  static Set<String> features(String title){
+    var result=new HashSet<String>();
+    for(String w:words(title.toLowerCase(Locale.ROOT).replace("wi-fi","wifi").replace("sign in","login").replace("not working","offline").replace("kaam nahi kar raha","offline"))){
+      if (!Set.of("keeps","again","please","hai","mera","ka","ki","bhi","from","at","in","since","today").contains(w))
+        result.add(terms.getOrDefault(w,w));
+    }
+    return result;
+  }
+  static double similarity(String a,String b){
+    return similarity(features(a),features(b));
+  }
+  static double similarity(Set<String> x,Set<String> y){
+    for(String w:Set.of("not","before","after","training","request","guide","east","west","north","south"))
+      if(x.contains(w)!=y.contains(w))return 0;
+    for(String code:x)if(Character.isDigit(code.charAt(0))&&!y.contains(code))return 0;
+    for(String code:y)if(Character.isDigit(code.charAt(0))&&!x.contains(code))return 0;
+    if(x.isEmpty()||y.isEmpty())return 0;
+    return x.stream().filter(y::contains).count()/Math.sqrt(x.size()*y.size());
   }
 }

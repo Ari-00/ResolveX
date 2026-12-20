@@ -57,3 +57,8 @@ Each outstanding count includes all unconsumed PostgreSQL outbox events. It diff
 All 23,300 HTTP requests and 1,582 completed business workflows recorded zero errors. The local 600 ms escalation criterion is stricter than the k6 abort threshold. The 100-user run missed the local criterion. Across sampled intervals, free memory stayed at or above 3,157 MiB and observed CPU peaked at 69.2%. The explicit five-slot connection pool was fully occupied in several samples. The growing outbox means the lower-load HTTP passes alone cannot demonstrate sustained end-to-end delivery capacity.
 
 On the same 10,000-ticket setup the median of three direct dashboard trial medians was 50.15 ms. Cached requests measured 8.31 ms. Queuing email reduced median request time from 103.97 to 7.62 ms while increasing median completion from 110.16 to 2495.34 ms. See comparisons4.json for each trial including warm-up. The SQL and read stress tests in earlier sections belong to previous revisions.
+
+
+## Revision 5
+
+[Current workload outcomes and limitations](ResolveX-Revision-5-Optimization-Report.md). The escalation thresholds are 150, 250, 400 and 600 ms for 5, 25, 50 and 100 virtual users respectively.
