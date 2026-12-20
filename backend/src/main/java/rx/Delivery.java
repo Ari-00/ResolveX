@@ -56,16 +56,38 @@ class Delivery {
       .build();
   }
 
-  @org.springframework.beans.factory.annotation.Value("${rx.publish.batch:32}")
-  int batch = 32;
+  @org.springframework.beans.factory.annotation.Value("${rx.publish.batch:64}")
+  int batch = 64;
 
-  @Scheduled(fixedDelayString = "${rx.publish.interval:120}")
-  @Transactional
+  // Claim rows in a short atomic statement, publish + wait for broker confirms WITHOUT holding a DB connection,
+  // then persist confirmed/failed outcomes in concise updates. Prevents HikariCP starvation under load.
+  @Scheduled(fixedDelayString = "${rx.publish.interval:100}")
   public void publish() {
-    for (var id : db.queryForList(
-      "select id from outbox_events where sent is null and sending_at is null and failed_at is null and attempts<5 and next_attempt<=now() order by id limit ? for update skip locked",
-      Long.class, Math.clamp(batch,1,100)
-    )) {
+    var claimed = db.queryForList(
+      """
+      with batch as (
+        select id from outbox_events
+        where sent is null and sending_at is null and failed_at is null
+          and attempts<5 and next_attempt<=now()
+        order by id limit ?
+        for update skip locked
+      )
+      update outbox_events o
+      set next_attempt = now() + interval '15 seconds'
+      from batch b
+      where o.id = b.id
+      returning o.id
+      """,
+      Long.class,
+      Math.clamp(batch, 1, 128)
+    );
+    if (claimed.isEmpty()) return;
+
+    var sentIds = new java.util.ArrayList<Long>(claimed.size());
+    var correlations = new java.util.ArrayList<java.util.AbstractMap.SimpleImmutableEntry<Long, CorrelationData>>(claimed.size());
+    var failedIds = new java.util.ArrayList<Long>();
+
+    for (var id : claimed) {
       try {
         var correlation = new CorrelationData(id.toString());
         rabbit.convertAndSend(
@@ -78,27 +100,53 @@ class Delivery {
           },
           correlation
         );
-        if (
-          !correlation.getFuture().get(3, TimeUnit.SECONDS).isAck() ||
-          correlation.getReturned() != null
-        ) throw new IllegalStateException();
-        db.update("update outbox_events set sent=now() where id=?", id);
+        correlations.add(new java.util.AbstractMap.SimpleImmutableEntry<>(id, correlation));
       } catch (Exception ex) {
-        failures.increment();
-        org.slf4j.LoggerFactory.getLogger(Delivery.class).warn(
-          "Notification publish failed for {}",
-          id
-        );
-        db.update(
-          "update outbox_events set attempts=attempts+1,next_attempt=now()+interval '30 seconds' where id=?",
-          id
-        );
-        db.update(
-          "update outbox_events set failed_at=now(),failure_stage='PUBLISH' where id=? and attempts>=5",
-          id
-        );
-        break;
+        failedIds.add(id);
       }
+    }
+
+    for (var entry : correlations) {
+      var id = entry.getKey();
+      var correlation = entry.getValue();
+      try {
+        var confirm = correlation.getFuture().get(3, TimeUnit.SECONDS);
+        if (!confirm.isAck() || correlation.getReturned() != null) {
+          failedIds.add(id);
+        } else {
+          sentIds.add(id);
+        }
+      } catch (Exception ex) {
+        failedIds.add(id);
+      }
+    }
+
+    if (!sentIds.isEmpty()) {
+      db.batchUpdate(
+        "update outbox_events set sent=now() where id=?",
+        sentIds,
+        sentIds.size(),
+        (ps, id) -> ps.setLong(1, id)
+      );
+    }
+
+    for (var id : failedIds) {
+      failures.increment();
+      org.slf4j.LoggerFactory.getLogger(Delivery.class).warn(
+        "Notification publish failed for {}",
+        id
+      );
+      db.update(
+        """
+        update outbox_events
+        set attempts=attempts+1,
+            next_attempt=now()+interval '30 seconds',
+            failed_at=case when attempts+1>=5 then now() else failed_at end,
+            failure_stage=case when attempts+1>=5 then 'PUBLISH' else failure_stage end
+        where id=? and sent is null
+        """,
+        id
+      );
     }
   }
 

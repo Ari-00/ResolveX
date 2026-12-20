@@ -56,6 +56,7 @@ public class App {
         a
           .requestMatchers(
             "/api/v1/auth/**",
+            "/api/v1/demo/start",
             "/api/v1/live",
             "/actuator/health",
             "/error",
@@ -69,10 +70,12 @@ public class App {
               req.getRequestURI().equals("/actuator/prometheus")
           )
           .permitAll()
+          .requestMatchers("/actuator/**")
+          .denyAll()
           .requestMatchers("/api/**")
           .authenticated()
           .anyRequest()
-          .denyAll()
+          .permitAll()
       )
       .oauth2ResourceServer(o -> o.jwt(j -> j.decoder(d)))
       .build();

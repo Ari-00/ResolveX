@@ -75,3 +75,16 @@ JAR packaged. Flyway applied. Fixed date alias and JDBC numeric mapping. Live AP
 - 2026-12-20T15:01:16+05:30 | 40 new test pairs R4 27.6 F1 R5 70.6. Ladder 5 and 25 passed, 50 failed at 612.21 ms. All 3123 notices drained, 100 SKIPPED. Do not escalate. Next confirm image and dashboard runs, sanitize evidence, render PDF and verify ZIP. No push.
 
 - 2026-12-20T15:04:45+05:30 | R5 local release verified. 296 files, 215 checks, 17 pages. See docs/ResolveX-Revision-5-Pending-Work.md for eight partial phases. Next profile 50-user latency and database waits before any escalation. Keep remote R4 unchanged. Repack after this ledger entry and verify via python scripts/reporting/verify_bundle.py.
+
+## Revision 5.1 checkpoint (2026-12-20)
+- **Branch:** `revision-5.1` (from R4 `main` `fb1c39b`; R5 baseline commit `aa76ab1`).
+- **Completed & Verified:**
+  - `Delivery.java`: decoupled RabbitMQ publisher confirms from PostgreSQL `@Transactional` row locks (short lease claim + batch confirm update).
+  - `Automation.java` & `TicketService.java`: indexed CTEs in `route()`, `historyQuiet()` to eliminate redundant `push()` UNION queries, single `access.ticket()` lookup, priority `[1-4]` validation moved before SQL `UPDATE`.
+  - `V6__r51_perf_and_demo.sql`: 4 hot-path performance indexes + isolated `demo_*` workspace tables.
+  - Refactored `Desk.java` (477 → 228 lines) by extracting `AdminService.java` and `AttachmentService.java`.
+  - Added Recruiter Live Demo (`DemoService.java`, `DemoController.java`, lazy-loaded `DemoApp.tsx`, `ErrorBoundary.tsx`, `application-demo.properties`) with strict JWT workspace isolation and `Access.current()` defense-in-depth (`403` for demo tokens on real endpoints).
+  - Upgraded `Rules.java` incident detection (synonyms, Hinglish, safe stemming protecting guard words): `evaluation5.csv` test split (`n=40`) reached **F1 = 80.0%** (P=100%, R=66.7%, FP=0; up from R4 27.6% / R5 70.6%).
+  - Added `Dockerfile` (single-service React + Spring Boot), `render.yaml`, `docs/ResolveX-Free-Tier-Hosting-Comparison.md`, `docs/ResolveX-Final-Resume-Content.md`, `docs/ResolveX-Final-Live-Demo-Guide.md`, `docs/ResolveX-Final-Completion-Report.md`.
+  - Tests: `mvn -B verify` **39/39 PASSED** (Flyway V1–V6, PostgreSQL 16 Testcontainers); Frontend Vitest **16/16 PASSED**, `tsc && vite build` PASSED.
+- **Open / Next:** Matched k6 50/100-VU ladder rerun on local Docker Compose stack; Render Free + Neon Free PostgreSQL live deployment (requires user OAuth login).

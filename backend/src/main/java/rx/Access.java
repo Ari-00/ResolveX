@@ -17,6 +17,7 @@ class Access {
   }
 
   Desk.User current(Jwt j) {
+    Desk.check(!Boolean.TRUE.equals(j.getClaim("demo")) && j.getClaim("epoch") != null, 403);
     return db
       .query(
         "select email,role,department from users where email=? and epoch=? and exists(select 1 from tokens where id=? and email=users.email and kind='refresh' and expires>now())",

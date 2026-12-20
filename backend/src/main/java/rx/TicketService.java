@@ -88,11 +88,11 @@ class TicketService {
     analytics.invalidate();
     String a = c.action,
       s = Objects.toString(c.text, "").strip();
-    if (a.equals("assign") || a.equals("REOPENED")) bot.lock(
-      1,
-      (String) access.ticket(u, id).get("department")
-    );
     var t = access.ticket(u, id);
+    if (a.equals("assign") || a.equals("REOPENED")) {
+      bot.lock(1, (String) t.get("department"));
+      t = access.ticket(u, id);
+    }
     String state = (String) t.get("status");
     check(
       db.update(
@@ -150,12 +150,12 @@ class TicketService {
       case "priority" -> {
         check(u.admin(), 403);
         check(!s.isEmpty() && t.get("resolved") == null, 400);
+        check(c.value != null && c.value.matches("[1-4]"), 400);
         db.update(
           "update tickets set priority=p.priority,deadline=started+p.minutes*interval '1 min' from policies p where p.priority=? and tickets.id=?",
           Integer.parseInt(c.value),
           id
         );
-        check(c.value.matches("[1-4]"), 400);
         audit(u, id + " priority " + c.value + " " + s);
         break;
       }
@@ -208,7 +208,7 @@ class TicketService {
             (String) t.get("department")
           );
         }
-        bot.history(id, "Workflow", a, false);
+        bot.historyQuiet(id, "Workflow", a, false);
       }
     }
     bot.history(

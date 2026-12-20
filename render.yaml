@@ -1,0 +1,34 @@
+# Render Blueprint for ₹0/month free-tier deployment of ResolveX Live Demo
+# IMPORTANT: Never put real secrets in this file. Render generates JWT_SECRET automatically.
+services:
+  - type: web
+    name: resolvex-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DB_URL
+        fromDatabase:
+          name: resolvex-db
+          property: connectionString
+      - key: DB_USER
+        fromDatabase:
+          name: resolvex-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: resolvex-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: POOL
+        value: "4"
+
+databases:
+  - name: resolvex-db
+    plan: free
+    databaseName: resolvex
+    user: resolvex

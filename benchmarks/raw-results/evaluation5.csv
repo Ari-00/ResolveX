@@ -1,75 +1,75 @@
 split,anchor,candidate,related,baseline,current,nanos
-legacy,East VPN handshake timeout,VPN handshake timeout east office,1,0.8944271909999159,0.8944271909999159,2634100
-legacy,East VPN handshake timeout,Unable to connect from eastern branch,1,0.0,0.25,839100
-legacy,East VPN handshake timeout,West VPN handshake timeout,0,0.75,0.0,517900
-legacy,East VPN handshake timeout,VPN certificate renewal,0,0.2886751345948129,0.0,347600
-legacy,Payroll portal blank after login,After login payroll portal is blank,1,1.0,1.0,451600
-legacy,Payroll portal blank after login,White page when checking my pay,1,0.0,0.0,419100
-legacy,Payroll portal blank after login,Payroll portal blank before login,0,0.8,0.0,323300
-legacy,Payroll portal blank after login,Payroll portal new starter request,0,0.4,0.0,388000
-legacy,Floor six printer jam,Printer jam on floor six again,1,0.8944271909999159,1.0,389400
-legacy,Floor six printer jam,Paper stuck upstairs near reception,1,0.0,0.22360679774997896,438100
-legacy,Floor six printer jam,Floor seven printer jam,0,0.75,0.75,402500
-legacy,Floor six printer jam,Floor six printer jam training,0,0.8944271909999159,0.0,312900
-legacy,Email delivery delayed,Delayed email delivery,1,1.0,1.0,318300
-legacy,Email delivery delayed,Mail arrives hours late,1,0.0,0.5773502691896258,331400
-legacy,Email delivery delayed,Email delivery failed,0,0.6666666666666666,0.6666666666666666,284500
-legacy,Email delivery delayed,Calendar meeting delayed,0,0.3333333333333333,0.3333333333333333,299400
-legacy,Warehouse wifi keeps dropping,Warehouse wifi dropping,1,0.8660254037844387,1.0,307900
-legacy,Warehouse wifi keeps dropping,Scanner loses wireless signal at warehouse,1,0.20412414523193154,0.5163977794943222,306900
-legacy,Warehouse wifi keeps dropping,Warehouse wifi keeps dropping guide,0,0.8944271909999159,0.0,263900
-legacy,Warehouse wifi keeps dropping,Warehouse printer offline,0,0.2886751345948129,0.3333333333333333,204700
-legacy,Build queue frozen,The build queue is frozen,1,1.0,1.0,128600
-legacy,Build queue frozen,CI jobs never start,1,0.0,0.0,477900
-legacy,Build queue frozen,Build queue frozen screenshot request,0,0.7745966692414834,0.0,467500
-legacy,Build queue frozen,Printer queue frozen,0,0.6666666666666666,0.6666666666666666,383200
-validation,vpn failed,vpn failure,1,0.5,1.0,370400
-validation,email down,email offline,1,0.5,1.0,268100
-validation,printer offline,printer not offline,0,0.8164965809277261,0.0,222900
-validation,portal error 401,portal error 403,0,0.6666666666666666,0.0,146400
-validation,wifi dropping,wireless disconnecting,1,0.0,1.0,93100
-validation,login slow,login failed,0,0.5,0.5,376000
-validation,payroll login unavailable,payroll login offline,1,0.6666666666666666,1.0,285400
-validation,scanner connection failed,scanner connection training,0,0.6666666666666666,0.0,412700
-validation,teams sign in failure,teams login failed,1,0.2886751345948129,1.0,352000
-validation,west printer jam,east printer jam,0,0.6666666666666666,0.0,274600
-test,North branch router down,North branch router unavailable,1,0.75,1.0,384500
-test,North branch router down,South branch router down,0,0.75,0.0,335700
-test,Remote desktop failed,Remote desktop failure again,1,0.5773502691896258,1.0,335000
-test,Remote desktop failed,Remote desktop is slow,0,0.6666666666666666,0.6666666666666666,314200
-test,Intranet login failed,Intranet sign in fails,1,0.2886751345948129,1.0,384400
-test,Intranet login failed,Intranet login failed guide,0,0.8660254037844387,0.0,392600
-test,Accounts printer jammed,Accounts printer stuck,1,0.6666666666666666,1.0,157800
-test,Accounts printer jammed,Accounts printer missing toner,0,0.5773502691896258,0.5773502691896258,239000
-test,Email delayed,Mail late,1,0.0,1.0,221300
-test,Email delayed,Mail deleted,0,0.0,0.5,179600
-test,Guest wifi offline,Guest wireless kaam nahi kar raha hai,1,0.2182178902359924,1.0,363100
-test,Guest wifi offline,Guest wifi not offline,0,0.8660254037844387,0.0,236200
-test,Build server error 502,Error 502 build server,1,1.0,1.0,266500
-test,Build server error 502,Build server error 503,0,0.75,0.0,216000
-test,CRM application down,CRM site unreachable,1,0.3333333333333333,0.6666666666666666,268400
-test,CRM application down,CRM application slow,0,0.6666666666666666,0.6666666666666666,344500
-test,Office Wi-Fi disconnects,Office wireless dropping,1,0.2886751345948129,1.0,1012000
-test,Office Wi-Fi disconnects,Office Wi-Fi disconnects training,0,0.8944271909999159,0.0,253100
-test,Video conference frozen,Meeting video stuck,1,0.3333333333333333,0.3333333333333333,370700
-test,Video conference frozen,Video conference audio lost,0,0.5773502691896258,0.5773502691896258,83700
-test,VPN cannot connect,VPN connection unavailable,1,0.3333333333333333,0.3333333333333333,159500
-test,VPN cannot connect,VPN can connect,0,0.8164965809277261,0.8164965809277261,372500
-test,Expense tool very slow,Expense tool very sluggish,1,0.75,1.0,153500
-test,Expense tool very slow,Expense tool very slow after update,1,0.8164965809277261,0.0,184000
-test,Payment timeout on floor 11,Payment timeout on floor 12,0,0.75,0.0,180000
-test,Payment timeout on floor 11,Payment timeout floor 11,1,1.0,1.0,195700
-test,Customer data export failed,Customer data export failed yesterday,1,0.8944271909999159,0.8944271909999159,214300
-test,Customer data export failed,Customer data import failed,0,0.75,0.75,253300
-test,Team drive down,Shared storage inaccessible,1,0.0,0.0,236600
-test,Team drive down,Team drive permission request,0,0.5773502691896258,0.0,302000
-test,Office printer offline,Office prnter offline,1,0.6666666666666666,0.6666666666666666,189300
-test,Office printer offline,Office scanner offline,0,0.6666666666666666,0.6666666666666666,156200
-test,Mobile VPN offline,Mobile VPN nahi chal raha,1,0.5163977794943222,0.0,141500
-test,Mobile VPN offline,Desktop VPN offline,0,0.6666666666666666,0.6666666666666666,163300
-test,Laptop battery not charging,Laptop battery charge nahi ho raha,1,0.4082482904638631,0.6123724356957946,213900
-test,Laptop battery not charging,Laptop battery replacement request,0,0.5,0.0,139000
-test,Dashboard error AB123 logged,Dashboard error AB456 logged,0,0.75,0.75,164000
-test,Payroll site down,Payroll site not working,1,0.5773502691896258,1.0,161900
-test,West server offline,West server offline maintenance guide,0,0.7745966692414834,0.0,134200
-test,Teams crash on start,Teams crashes while starting,1,0.2886751345948129,0.2886751345948129,176600
+legacy,East VPN handshake timeout,VPN handshake timeout east office,1,0.8944271909999159,0.8944271909999159,1577322
+legacy,East VPN handshake timeout,Unable to connect from eastern branch,1,0.0,0.0,428638
+legacy,East VPN handshake timeout,West VPN handshake timeout,0,0.75,0.0,409543
+legacy,East VPN handshake timeout,VPN certificate renewal,0,0.2886751345948129,0.0,408013
+legacy,Payroll portal blank after login,After login payroll portal is blank,1,1.0,1.0,470525
+legacy,Payroll portal blank after login,White page when checking my pay,1,0.0,0.0,433500
+legacy,Payroll portal blank after login,Payroll portal blank before login,0,0.8,0.0,409372
+legacy,Payroll portal blank after login,Payroll portal new starter request,0,0.4,0.0,357753
+legacy,Floor six printer jam,Printer jam on floor six again,1,0.8944271909999159,1.0,294719
+legacy,Floor six printer jam,Paper stuck upstairs near reception,1,0.0,0.22360679774997896,492877
+legacy,Floor six printer jam,Floor seven printer jam,0,0.75,0.75,339161
+legacy,Floor six printer jam,Floor six printer jam training,0,0.8944271909999159,0.0,315208
+legacy,Email delivery delayed,Delayed email delivery,1,1.0,1.0,328751
+legacy,Email delivery delayed,Mail arrives hours late,1,0.0,0.5773502691896258,374734
+legacy,Email delivery delayed,Email delivery failed,0,0.6666666666666666,0.6666666666666666,213407
+legacy,Email delivery delayed,Calendar meeting delayed,0,0.3333333333333333,0.3333333333333333,223837
+legacy,Warehouse wifi keeps dropping,Warehouse wifi dropping,1,0.8660254037844387,1.0,281804
+legacy,Warehouse wifi keeps dropping,Scanner loses wireless signal at warehouse,1,0.20412414523193154,0.5163977794943222,234684
+legacy,Warehouse wifi keeps dropping,Warehouse wifi keeps dropping guide,0,0.8944271909999159,0.0,246298
+legacy,Warehouse wifi keeps dropping,Warehouse printer offline,0,0.2886751345948129,0.3333333333333333,250845
+legacy,Build queue frozen,The build queue is frozen,1,1.0,1.0,247085
+legacy,Build queue frozen,CI jobs never start,1,0.0,0.0,196011
+legacy,Build queue frozen,Build queue frozen screenshot request,0,0.7745966692414834,0.0,329451
+legacy,Build queue frozen,Printer queue frozen,0,0.6666666666666666,0.6666666666666666,229500
+validation,vpn failed,vpn failure,1,0.5,1.0,230173
+validation,email down,email offline,1,0.5,1.0,210920
+validation,printer offline,printer not offline,0,0.8164965809277261,0.0,195095
+validation,portal error 401,portal error 403,0,0.6666666666666666,0.0,176647
+validation,wifi dropping,wireless disconnecting,1,0.0,0.5,199803
+validation,login slow,login failed,0,0.5,0.5,311515
+validation,payroll login unavailable,payroll login offline,1,0.6666666666666666,1.0,265032
+validation,scanner connection failed,scanner connection training,0,0.6666666666666666,0.0,381206
+validation,teams sign in failure,teams login failed,1,0.2886751345948129,1.0,265313
+validation,west printer jam,east printer jam,0,0.6666666666666666,0.0,209028
+test,North branch router down,North branch router unavailable,1,0.75,1.0,337523
+test,North branch router down,South branch router down,0,0.75,0.0,182604
+test,Remote desktop failed,Remote desktop failure again,1,0.5773502691896258,1.0,205866
+test,Remote desktop failed,Remote desktop is slow,0,0.6666666666666666,0.6666666666666666,142828
+test,Intranet login failed,Intranet sign in fails,1,0.2886751345948129,1.0,321776
+test,Intranet login failed,Intranet login failed guide,0,0.8660254037844387,0.0,183425
+test,Accounts printer jammed,Accounts printer stuck,1,0.6666666666666666,1.0,215714
+test,Accounts printer jammed,Accounts printer missing toner,0,0.5773502691896258,0.5773502691896258,160936
+test,Email delayed,Mail late,1,0.0,1.0,172553
+test,Email delayed,Mail deleted,0,0.0,0.5,128244
+test,Guest wifi offline,Guest wireless kaam nahi kar raha hai,1,0.2182178902359924,1.0,129886
+test,Guest wifi offline,Guest wifi not offline,0,0.8660254037844387,0.0,210954
+test,Build server error 502,Error 502 build server,1,1.0,1.0,206591
+test,Build server error 502,Build server error 503,0,0.75,0.0,125875
+test,CRM application down,CRM site unreachable,1,0.3333333333333333,0.6666666666666666,124493
+test,CRM application down,CRM application slow,0,0.6666666666666666,0.6666666666666666,118681
+test,Office Wi-Fi disconnects,Office wireless dropping,1,0.2886751345948129,0.6666666666666666,128798
+test,Office Wi-Fi disconnects,Office Wi-Fi disconnects training,0,0.8944271909999159,0.0,108885
+test,Video conference frozen,Meeting video stuck,1,0.3333333333333333,0.3333333333333333,173195
+test,Video conference frozen,Video conference audio lost,0,0.5773502691896258,0.5773502691896258,133241
+test,VPN cannot connect,VPN connection unavailable,1,0.3333333333333333,0.0,111212
+test,VPN cannot connect,VPN can connect,0,0.8164965809277261,0.0,91385
+test,Expense tool very slow,Expense tool very sluggish,1,0.75,1.0,120046
+test,Expense tool very slow,Expense tool very slow after update,1,0.8164965809277261,0.8660254037844387,127615
+test,Payment timeout on floor 11,Payment timeout on floor 12,0,0.75,0.0,190299
+test,Payment timeout on floor 11,Payment timeout floor 11,1,1.0,1.0,164386
+test,Customer data export failed,Customer data export failed yesterday,1,0.8944271909999159,0.8944271909999159,176038
+test,Customer data export failed,Customer data import failed,0,0.75,0.75,151832
+test,Team drive down,Shared storage inaccessible,1,0.0,0.0,128789
+test,Team drive down,Team drive permission request,0,0.5773502691896258,0.0,235632
+test,Office printer offline,Office prnter offline,1,0.6666666666666666,0.6666666666666666,113122
+test,Office printer offline,Office scanner offline,0,0.6666666666666666,0.6666666666666666,155971
+test,Mobile VPN offline,Mobile VPN nahi chal raha,1,0.5163977794943222,1.0,260954
+test,Mobile VPN offline,Desktop VPN offline,0,0.6666666666666666,0.6666666666666666,117247
+test,Laptop battery not charging,Laptop battery charge nahi ho raha,1,0.4082482904638631,0.6123724356957946,130674
+test,Laptop battery not charging,Laptop battery replacement request,0,0.5,0.0,100413
+test,Dashboard error AB123 logged,Dashboard error AB456 logged,0,0.75,0.75,174353
+test,Payroll site down,Payroll site not working,1,0.5773502691896258,1.0,282055
+test,West server offline,West server offline maintenance guide,0,0.7745966692414834,0.0,113548
+test,Teams crash on start,Teams crashes while starting,1,0.2886751345948129,0.8660254037844387,151431
