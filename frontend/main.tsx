@@ -2,7 +2,9 @@ import { Workflow, Failures, Library, Downloads } from "./Operations";
 import { Offers, Review, draftKey } from "./Queues";
 import { Routing, Preferences, useLiveUpdates } from "./Preferences";
 import { Records, populateEditor } from "./Records";
-import React, { useState, useEffect } from "react";
+import { ErrorBoundary } from "./ErrorBoundary";
+import React, { useState, useEffect, Suspense, lazy } from "react";
+const DemoApp = lazy(() => import("./DemoApp"));
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
@@ -66,7 +68,10 @@ function authorize(t: string) {
 function renew() {
   return (refresh ??= api
     .post("/auth/refresh", {})
-    .then((r) => authorize(r.data.token))
+    .then((r) => {
+      if (!r.data?.token) return Promise.reject(new Error("unauthenticated"));
+      authorize(r.data.token);
+    })
     .finally(() => (refresh = undefined)));
 }
 api.interceptors.response.use(
@@ -148,7 +153,8 @@ function App() {
     [page, go] = useState(0),
     [due, sort] = useState(false),
     [range, dates] = useState(["", ""]),
-    [busy, wait] = useState(false);
+    [busy, wait] = useState(false),
+    [demoSession, setDemoSession] = useState<any>(null);
   const { register, handleSubmit } = useForm();
   useEffect(() => {
     renew()
@@ -281,9 +287,30 @@ function App() {
   }
   const toast = msg && <aside role="status">{msg}</aside>;
   if (ready === null) return <p>Opening workspace…</p>;
+  if (demoSession)
+    return (
+      <Suspense fallback={<p>Loading isolated demo workspace…</p>}>
+        <DemoApp
+          initialSession={demoSession}
+          onExit={() => setDemoSession(null)}
+        />
+      </Suspense>
+    );
+  async function startDemo(role: "EMPLOYEE" | "ENGINEER" | "ADMIN") {
+    if (busy) return;
+    wait(true);
+    try {
+      const r = await axios.post("/api/v1/demo/start", { role });
+      setDemoSession(r.data);
+    } catch {
+      say("Could not start live demo. Try again shortly.");
+    } finally {
+      wait(false);
+    }
+  }
   if (!ready)
     return (
-      <div className="login">
+      <div className="login" style={{ flexWrap: "wrap", gap: "1.5rem", alignItems: "stretch", justifyContent: "center" }}>
         {toast}
         <form
           key={mode}
@@ -349,6 +376,39 @@ function App() {
             {mode === "login" ? "Forgot password?" : "Back to sign in"}
           </button>
         </form>
+        <section
+          aria-label="Explore the live demo"
+          style={{
+            background: "#fff",
+            border: "1px solid #e2e8f0",
+            borderRadius: "0.75rem",
+            padding: "1.75rem",
+            width: "min(360px, 100%)",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.75rem",
+            justifyContent: "center",
+          }}
+        >
+          {logo}
+          <h2 style={{ margin: 0 }}>Explore the Live Demo</h2>
+          <p style={{ margin: 0, fontSize: "0.875rem", color: "#475569" }}>
+            Try the real Spring Boot + PostgreSQL backend with weighted routing,
+            SLA tracking, and incident review in an isolated 30-minute workspace.
+          </p>
+          <button type="button" className="primary" disabled={busy} onClick={() => startDemo("EMPLOYEE")}>
+            Continue as Employee
+          </button>
+          <button type="button" disabled={busy} onClick={() => startDemo("ENGINEER")}>
+            Continue as Engineer
+          </button>
+          <button type="button" disabled={busy} onClick={() => startDemo("ADMIN")}>
+            Continue as Admin
+          </button>
+          <small style={{ color: "#64748b", fontSize: "0.75rem" }}>
+            No registration required · Temporary isolated sample workspace · External email disabled
+          </small>
+        </section>
       </div>
     );
   const all = [
@@ -1098,13 +1158,23 @@ function App() {
                 <>
                   <Failures
                     rows={failures.data}
-                    retry={(f, reason) =>
+                    retry={(f, reason, decision) =>
                       run(async () => {
-                        await api.post("/delivery-failures/" + f.id, {
-                          reason,
-                          replays: f.replays,
-                        });
-                        say("Delivery queued");
+                        await api.post(
+                          "/delivery-failures/" +
+                            f.id +
+                            (decision === "received" ? "/acknowledge" : ""),
+                          {
+                            confirmedMissing: decision === "missing",
+                            reason,
+                            replays: f.replays,
+                          },
+                        );
+                        say(
+                          decision === "received"
+                            ? "Delivery acknowledged"
+                            : "Delivery queued",
+                        );
                       })
                     }
                   />
@@ -1231,9 +1301,11 @@ function Countdown({ value }: any) {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
-    <QueryClientProvider client={client}>
-      <App />
-    </QueryClientProvider>
-  </BrowserRouter>,
+  <ErrorBoundary>
+    <BrowserRouter>
+      <QueryClientProvider client={client}>
+        <App />
+      </QueryClientProvider>
+    </BrowserRouter>
+  </ErrorBoundary>,
 );

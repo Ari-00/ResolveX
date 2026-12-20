@@ -37,3 +37,22 @@ The measurements describe synthetic read workloads. The write test used five vir
 Implemented versioned ticket claims, paginated incident review and audited recovery for failed notifications. Tested two eligible engineers racing for one ticket against local PostgreSQL.
 
 - Ran 1,582 synthetic support workflows on a local laptop across four load profiles. Identified notification backlog growth and documented the missed latency objective at 100 virtual users.
+
+## Revision 5 application material
+
+Resume candidate, to use only after personally reviewing and reproducing the relevant work
+
+- Developed a Spring Boot and React service desk with role-scoped ticket ownership, optimistic conflict handling and auditable notification reconciliation.
+- Evaluated a deterministic title-matching rule on a separate synthetic set of 40 pairs. F1 increased from 27.6% to 70.6% against the previous rule on those same pairs.
+
+LinkedIn draft
+
+ResolveX explores how an IT team can prevent two engineers from claiming one request and how to review uncertain email delivery after database failure. The local project includes PostgreSQL migrations, browser tests and measured workload comparisons. Its incident suggestions still require human review.
+
+GitHub description
+
+Local IT service desk with weighted routing, incident review, SLA alerts, delivery reconciliation and reproducible synthetic benchmarks.
+
+Hinglish summary
+
+ResolveX mein ticket create karne se lekar engineer assignment, solution verification aur admin reporting tak ka workflow hai. Ismein concurrency aur email recovery ke practical cases ko local tests se check kiya gaya hai.

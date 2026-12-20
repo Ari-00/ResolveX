@@ -140,14 +140,18 @@ with tempfile.TemporaryDirectory(prefix='rx-tls-') as scratch:
   waitfor(lambda:outcome()!='waiting',25)
   state=outcome()
   print('Commit outcome', state, inbox_count(),flush=True)
-  if state=='failed':
-   operator=account('operator','ADMIN')
-   check('Quarantined SMTP event replayed by admin',request('/api/v1/delivery-failures/'+crash,dict(reason='Controlled rollback test',replays=0),operator)[0] in (200,204))
+  check('SMTP uncertainty held after rollback',state=='failed' and inbox_count()==2)
+  operator=account('operator','ADMIN')
+  url='/api/v1/delivery-failures/'+crash
+  decision=dict(reason='Mailpit verified one copy',replays=0)
+  check('Unreviewed mail replay denied',request(url,decision,operator)[0]==409)
+  check('Acknowledge accepted message without replay',request(url+'/acknowledge',decision,operator)[0]==200)
+  check('Stale acknowledgment denied',request(url+'/acknowledge',decision,operator)[0]==409)
   check('SMTP commit fault recovered',waitfor(lambda:sql('select consumed is not null from outbox_events where id='+crash)=='t',40))
-  check('Deferred trigger ran on retry',int(sql('select last_value from injected_commit'))>=2)
+  check('Deferred trigger reran on acknowledgment',int(sql('select last_value from injected_commit'))>=2)
   copies=inbox_count()-1
   (raw/'smtp-window.json').write_text(json.dumps(dict(initialState=state,mailCopies=copies,failuresInjected=1)))
-  check('SMTP gap observed before successful commit',copies>=2)
+  check('No duplicate after manual reconciliation',copies==1)
   sql('drop trigger fixture_commit on outbox_events;')
 
   if scanner:

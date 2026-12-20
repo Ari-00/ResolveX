@@ -1,0 +1,51 @@
+{
+  "project": "ResolveX",
+  "revision": "5.1",
+  "last_updated": "2026-12-20T15:13:00Z",
+  "source_of_truth": "ResolveX-Revision-5.zip (SHA256: 24ea37fc11ab5cf2725d4ac7274858072cbd7abd7b048f35fe4d19e7dc6f7308, 296 files)",
+  "git_branch": "revision-5.1",
+  "github_remote_main": "fb1c39b (Revision 4 - untouched)",
+  "last_verified_commit": "aa76ab1",
+  "current_task": "Milestone 7/8: Push revision-5.1, generate final reports & verified ZIP archives",
+  "completed_tasks": [
+    "Milestone 1: Recovery, R5 ZIP verification, Git branch revision-5.1 created from R4 main",
+    "TASK 01/02: Decoupled Delivery.java broker confirms from PostgreSQL TX locks; optimized Automation.route() with CTEs & historyQuiet; fixed TicketService duplicate queries & priority validation order",
+    "TASK 04: Extracted AdminService.java & AttachmentService.java from Desk.java (477 -> 228 lines)",
+    "TASK 05: Added ErrorBoundary.tsx and lazy-loaded DemoApp.tsx code-split chunk (14.41 kB / 4.32 kB gzip)",
+    "TASK 06: Added forward-only Flyway migration V6__r51_perf_and_demo.sql (4 hot-path indexes + isolated demo_* workspace schema)",
+    "TASK 09: Upgraded Rules.java incident detection — held-out test split (n=40) F1 improved from 27.6% (R4) / 70.6% (R5) to 80.0% (P=100%, R=66.7%, FP=0)",
+    "TASK 12: Hardened Access.current() to reject demo JWTs (403) and denied non-health /actuator/** publicly",
+    "Section 3: Implemented real backend-powered isolated Recruiter Live Demo (DemoService, DemoController, DemoApp, role switching, reset, 30-min auto cleanup)",
+    "Section 5 prep: Added single-service multi-stage Dockerfile, application-demo.properties, render.yaml, hosting comparison doc"
+  ],
+  "verified_tasks": [
+    "mvn -B verify: 39/39 JUnit + PostgreSQL 16 Testcontainers tests PASSED (Flyway V1-V6 applied cleanly)",
+    "Frontend Vitest: 16/16 PASSED; tsc && vite build PASSED",
+    "Incident detection evaluation5.csv: test (n=40) F1=80.0%, validation (n=10) F1=88.9%, legacy (n=24) F1=66.7%, 0 FP across all splits"
+  ],
+  "blocked_tasks": [
+    "k6 50-VU / 100-VU matched load-ladder rerun not executed in this Linux VM (k6 binary & full docker compose stack not started here)",
+    "Live public Render/Neon deployment requires user account creation & OAuth login (zero-cost ₹0/month budget)",
+    "Windows-only Defender scanner & Word COM render.ps1 unavailable on remote Linux VM"
+  ],
+  "last_successful_test": "mvn -B verify (39/39 PASSED) & npm test (16/16 PASSED) & Fifth.java F1=80.0%",
+  "last_failed_test": "Earlier FifthTest.intent caught guard-word stemming bug — fixed & re-passed",
+  "benchmark_status": {
+    "r4_50vu_p95_ms_historical": 267.68,
+    "r5_50vu_p95_ms_historical": 612.21,
+    "r51_50vu_p95_ms": "NOT MEASURED in VM (structural fixes applied & verified via unit/integration tests)",
+    "r51_f1_test40_pct": 80.0,
+    "r51_f1_validation10_pct": 88.9,
+    "r51_f1_legacy24_pct": 66.7,
+    "r51_mvn_standalone_line_cov_pct": 23.85,
+    "r51_mvn_standalone_branch_cov_pct": 15.83,
+    "r5_combined_line_cov_pct_historical": 93.24,
+    "r5_combined_branch_cov_pct_historical": 74.95
+  },
+  "deployment_status": {
+    "target_budget": "₹0/month",
+    "recommended_stack": "Render Free Web Service (Docker single-service) + Neon Free PostgreSQL (TLS JDBC)",
+    "fallback_demo": "https://resolvex-ari-demo.meshedseal128.chatgpt.site",
+    "status": "READY_FOR_USER_ACCOUNT_CONNECT"
+  }
+}

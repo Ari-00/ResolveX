@@ -10,7 +10,7 @@ Release 1.0.0    /    Local verification    /    20 December 2026
 
 Employees open support requests, engineers work a scoped queue and administrators coordinate incidents. A React client uses a Spring Boot application backed by PostgreSQL. Optional Redis and RabbitMQ services cache catalog data and deliver notifications.
 
-Revision 4. Git revision unavailable. The evidence covers a local development build and synthetic records. No production traffic or adoption is represented.
+Revision 5. Built from the local R4 snapshot. The evidence covers a local development build and synthetic records. No production traffic or adoption is represented.
 
 ## Contents
 
@@ -31,18 +31,19 @@ Revision 4. Git revision unavailable. The evidence covers a local development bu
 | 14 | Historical read profiles |
 | 15 | Mixed workflows |
 | 16 | Recovery and incident review |
+| 17 | R4 and R5 comparison |
 
 # 2    Executive summary
 
-Functional checks count once per scenario. Load gates are separate. The 100-user mixed profile exceeded the local p95 target and notifications accumulated. See pages 15 and 16.
+The functional count excludes load tests. At 50 users, HTTP p95 missed the 400 ms gate. The runner skipped 100 users. All three runs drained their queues. See pages 15 to 17.
 
 | Executed | Passed | Failed | Skipped |
 |---|---|---|---|
-| 198 | 198 | 0 | 0 |
+| 215 | 215 | 0 | 0 |
 
 ## Coverage and load
 
-JaCoCo measured 93.74% line and 74.55% branch coverage across unit tests and the instrumented application. The line target was 80%. Historical read profiles are summarized on page 6.
+JaCoCo measured 93.24% line and 74.95% branch coverage across unit tests and the instrumented application. The line target was 80%. Historical read profiles are summarized on page 6.
 
 Pages 6, 8, 11 and 14 retain earlier benchmarks. Page 15 covers current mixed writes. Earlier failed attempts and load profiles are excluded from the functional count.
 
@@ -53,7 +54,7 @@ Pages 6, 8, 11 and 14 retain earlier benchmarks. Page 15 covers current mixed wr
 | Host | Intel Core i5-1340P, 16 GB installed, 16,409,232 KiB visible |
 | System | Windows 11 Home Single Language, Docker Desktop client 29.9.3 |
 | Runtime | JDK 23.0.2 targeting Java 21, Node 24.8.0, Python 3.12 |
-| Database | PostgreSQL 16.15, 800 MB container, mixed test pool of five |
+| Database | PostgreSQL 16.15, 256 MiB fixture, mixed test pool of eight |
 | Optional services | Redis 7.4 and RabbitMQ 4.1 image tags, 160 MB and 512 MB |
 | Application | 384 MB main, 320 MB baseline and 256 MB revision benchmark heaps, Spring Boot 3.5.12, JaCoCo 0.8.13 |
 | Generator | k6 1.0.0 on the same laptop, shared CPU and memory |
@@ -66,10 +67,10 @@ Chrome was launched headlessly through Playwright. The index microbenchmark used
 | Module | Checks | Passed | Failed | Skipped |
 |---|---|---|---|---|
 | Database | 3 | 3 | 0 | 0 |
-| Java | 29 | 29 | 0 | 0 |
-| React | 15 | 15 | 0 | 0 |
+| Java | 36 | 36 | 0 | 0 |
+| React | 16 | 16 | 0 | 0 |
 | live | 17 | 17 | 0 | 0 |
-| browser | 6 | 6 | 0 | 0 |
+| browser | 11 | 11 | 0 | 0 |
 | security | 11 | 11 | 0 | 0 |
 | extras | 4 | 4 | 0 | 0 |
 | admin | 6 | 6 | 0 | 0 |
@@ -78,25 +79,25 @@ Chrome was launched headlessly through Playwright. The index microbenchmark used
 | a11y | 8 | 8 | 0 | 0 |
 | compose | 10 | 10 | 0 | 0 |
 | r4 | 30 | 30 | 0 | 0 |
-| production | 34 | 34 | 0 | 0 |
+| production | 38 | 38 | 0 | 0 |
 | observability | 5 | 5 | 0 | 0 |
 
 See functional-appendix.csv beside this document for each ID, scenario, expectation, status, elapsed milliseconds and evidence file. Live timings include intervening setup. The SLA assertion reads a saved SQL result and does not time the scheduler.
 
 # 5    Unit test report
 
-JUnit and container suite time 12.86 s. React test durations sum to 513.0 ms. Coverage below combines the server run with JUnit. Nested classes are grouped with their owners.
+JUnit and container suite time 22.55 s. React test durations sum to 1269.9 ms. Coverage below combines the server run with JUnit. Nested classes are grouped with their owners.
 
 | Module | Line coverage | Branch coverage |
 |---|---|---|
-| API | 93.94% | 76.97% |
+| API | 92.06% | 74.78% |
 | Security | 92.59% | 67.59% |
-| Routing | 98.31% | 100.00% |
-| Background | 88.51% | 85.42% |
+| Routing | 92.59% | 93.18% |
+| Background | 86.89% | 84.00% |
 | Live events | 89.29% | 58.33% |
 | Analytics | 91.21% | 68.18% |
 | Bootstrap | 100.00% | 83.33% |
-| New modules | 98.25% | 68.54% |
+| New modules | 98.48% | 73.46% |
 
 Coverage includes the new local HTTPS and recovery fixture. The separately gated timing probe did not run under this coverage agent.
 
@@ -180,10 +181,10 @@ N/M means NOT MEASURED. CPU and memory are host means from the sampled interval.
 | Experiment | Baseline | Optimized | Change |
 |---|---|---|---|
 | Index | 4.189 ms | 0.092 ms | 97.80% lower |
-| Dashboard | 50.15 ms | 8.31 ms | 83.4% lower |
+| Dashboard | 68.62 ms | 13.41 ms | 80.5% lower |
 | Read rewrite | 831.889 ms | 32.468 ms | 96.10% lower |
-| Mail API | 103.97 ms | 7.62 ms | 92.7% lower |
-| Mail completion | 110.16 ms | 2495.34 ms | 2165.1% higher |
+| Mail API | 115.00 ms | 15.29 ms | 86.7% lower |
+| Mail completion | 122.73 ms | 205.13 ms | 67.1% higher |
 
 PostgreSQL EXPLAIN ANALYZE, 100,000 synthetic rows, creator filter and latest 20 results. Discard one warm-up per variant. Median execution time from [4.189, 4.967, 3.884] ms versus [0.165, 0.078, 0.092] ms. See index.txt. Improvement = 100 × (before − after) / before.
 
@@ -193,13 +194,13 @@ Short, sequential samples are sensitive to the buffer cache. This percentage app
 
 # 12    Incident detection
 
-RulesTest.evaluate compares ten labeled titles against a VPN gateway failure. Five positives include reordered terms and a synonym case. Five negatives include unrelated issues. Binary token cosine uses a fixed 0.80 threshold.
+RulesTest.evaluate compares ten labeled titles against a VPN gateway failure. Five positives include reordered terms and a synonym case. Five negatives include unrelated issues. Normalized token cosine uses a fixed 0.80 threshold.
 
 | TP | FP | FN | TN | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
 | 4 | 0 | 1 | 5 | 100.0% | 80.0% | 88.9% |
 
-The ten comparisons took 0.932 ms together. See page 16 for batch timing. A separate test used five distinct reporters. A small, hand-labeled set cannot establish generalization.
+The ten comparisons took 2.706 ms together. See page 16 for batch timing. A separate test used five distinct reporters. A small, hand-labeled set cannot establish generalization.
 
 ![incident](../../benchmarks/charts/incident.png)
 
@@ -254,7 +255,7 @@ Run mvn clean verify in backend, then npm ci, npm test and npm run build in fron
 
 Evidence is in benchmarks/raw-results. The functional appendix links each assertion to a specific JUnit or JSON result. Stress profiles include k6 summaries, resource CSVs and ticket counts. Use scripts/reporting/report.py to rebuild this report.
 
-# Historical workloads and comparisons
+# Historical workloads and R5 comparisons
 
 The historical API ran against the separate 100,000-ticket database with optional services off. The arrival test targeted 200 iterations/s for 40 seconds between two ten-second ramps. The mixed test used up to five virtual users with think time. Durations include all HTTP requests, including authentication.
 
@@ -267,20 +268,20 @@ Completed ticket workflows: 40. The aggregate arrival average includes ramps and
 
 ## Cache and delivery comparisons
 
-Current run on 10,000 synthetic tickets with an instrumented API. See comparisons4.json. The SQL index and read rewrite studies on page 6 are historical.
+Current run on 10,000 synthetic tickets with an instrumented API. See comparisons5.json. The SQL index and read rewrite studies on page 6 are historical.
 
 One warm-up round and three measured rounds in alternating order. Each dashboard observation is the median of 18 sequential admin requests. Email observations time one fixed Mailpit notice per round. Completion includes polling until the database records consumption.
 
 | Variant | Run 1 ms | Run 2 ms | Run 3 ms |
 |---|---|---|---|
-| SQL | 70.19 | 50.15 | 46.35 |
-| Redis | 10.26 | 7.88 | 8.31 |
-| Inline API | 111.97 | 103.97 | 85.27 |
-| Queued API | 6.77 | 10.12 | 7.62 |
-| Inline total | 116.11 | 110.16 | 89.54 |
-| Queued total | 2501.58 | 2300.14 | 2495.34 |
+| SQL | 71.91 | 68.62 | 64.16 |
+| Redis | 16.94 | 13.41 | 13.28 |
+| Inline API | 121.04 | 115.0 | 112.55 |
+| Queued API | 15.29 | 13.98 | 16.88 |
+| Inline total | 130.86 | 122.73 | 121.76 |
+| Queued total | 205.13 | 200.54 | 495.46 |
 
-Polling every 2.5 seconds can delay completion. Compare the API and completion medians separately on page 6. Three trials on a shared host limit precision.
+Polling every 120 ms can delay completion. Compare the API and completion medians separately on page 6. Three trials on a shared host limit precision.
 
 ## Correlation threshold study
 
@@ -314,7 +315,7 @@ Grafana returned success for 11 of 11 queries. No usable sample for 5xx / s. See
 
 A healthy scrape verifies target connectivity. Idle services can have empty panels. No production traffic is shown.
 
-# Revision 4    /    Operational checks
+# Revision 5    /    Operational checks
 
 ## Local TLS and recovery
 
@@ -322,40 +323,44 @@ A disposable production-profile instance used a private TLS certificate, isolate
 
 | Scenario | Elapsed ms | Result |
 |---|---|---|
-| TLS with trusted local certificate | 10094.0 | PASSED |
-| Production has no demo users | 297.0 | PASSED |
-| Restricted database role | 343.0 | PASSED |
-| Public schema documentation unavailable | 94.0 | PASSED |
-| Production login and secure refresh attributes | 969.0 | PASSED |
+| TLS with trusted local certificate | 20843.0 | PASSED |
+| Production has no demo users | 454.0 | PASSED |
+| Restricted database role | 468.0 | PASSED |
+| Public schema documentation unavailable | 125.0 | PASSED |
+| Production login and secure refresh attributes | 1563.0 | PASSED |
 | HSTS response over HTTPS | 0.0 | PASSED |
-| JWT access over HTTPS | 437.0 | PASSED |
+| JWT access over HTTPS | 1140.0 | PASSED |
 | Anonymous requests denied | 47.0 | PASSED |
-| Clean PNG accepted with Windows Defender enabled | 641.0 | PASSED |
-| Owner retrieves original PNG | 390.0 | PASSED |
+| Clean PNG accepted with Windows Defender enabled | 1594.0 | PASSED |
+| Owner retrieves original PNG | 844.0 | PASSED |
 | Cross-account download denied | 31.0 | PASSED |
-| Owner cannot change priority | 32.0 | PASSED |
-| Rejected change rolled back | 31.0 | PASSED |
-| Unsent notice retained during outage | 2359.0 | PASSED |
+| Owner cannot change priority | 63.0 | PASSED |
+| Rejected change rolled back | 46.0 | PASSED |
+| Unsent notice retained during outage | 1860.0 | PASSED |
 | API remains available during broker outage | 47.0 | PASSED |
-| Recovered publisher and consumer after restart | 30109.0 | PASSED |
-| Mailpit received one notice | 0.0 | PASSED |
-| Replay published | 1610.0 | PASSED |
-| Committed replay does not duplicate mail | 4000.0 | PASSED |
-| SMTP commit fault recovered | 3625.0 | PASSED |
-| Deferred trigger ran on retry | 203.0 | PASSED |
-| SMTP gap observed before successful commit | 0.0 | PASSED |
-| Override without reason rejected | 859.0 | PASSED |
-| Priority override changes deadline | 110.0 | PASSED |
-| Override audit records reason | 15.0 | PASSED |
-| Admin assigns unowned request | 47.0 | PASSED |
-| Cannot resolve before acceptance | 63.0 | PASSED |
-| Assigned engineer starts work | 47.0 | PASSED |
-| Engineer resolves request | 62.0 | PASSED |
-| Invalid satisfaction score rejected | 63.0 | PASSED |
-| Feedback recorded in analytics | 93.0 | PASSED |
-| Reopening after seven days rejected | 328.0 | PASSED |
+| Recovered publisher and consumer after restart | 30828.0 | PASSED |
+| Mailpit received one notice | 15.0 | PASSED |
+| Replay published | 829.0 | PASSED |
+| Committed replay does not duplicate mail | 4015.0 | PASSED |
+| SMTP uncertainty held after rollback | 1735.0 | PASSED |
+| Unreviewed mail replay denied | 718.0 | PASSED |
+| Acknowledge accepted message without replay | 47.0 | PASSED |
+| Stale acknowledgment denied | 31.0 | PASSED |
+| SMTP commit fault recovered | 469.0 | PASSED |
+| Deferred trigger reran on acknowledgment | 422.0 | PASSED |
+| No duplicate after manual reconciliation | 0.0 | PASSED |
+| Override without reason rejected | 2343.0 | PASSED |
+| Priority override changes deadline | 125.0 | PASSED |
+| Override audit records reason | 31.0 | PASSED |
+| Admin assigns unowned request | 110.0 | PASSED |
+| Cannot resolve before acceptance | 78.0 | PASSED |
+| Assigned engineer starts work | 94.0 | PASSED |
+| Engineer resolves request | 78.0 | PASSED |
+| Invalid satisfaction score rejected | 62.0 | PASSED |
+| Feedback recorded in analytics | 125.0 | PASSED |
+| Reopening after seven days rejected | 500.0 | PASSED |
 | Owner closes request | 78.0 | PASSED |
-| Closed ticket is terminal | 63.0 | PASSED |
+| Closed ticket is terminal | 94.0 | PASSED |
 
 Elapsed times include setup and polling. See production.json for the individual checks.
 
@@ -376,7 +381,7 @@ The benchmark API used a 256 MiB heap and four JVM-visible processors. Each user
 
 These measurements apply to the authenticated read path. The later optional upload scanner was disabled. Remote CI, public deployment, malware challenge testing and independent usability review remain outside this local run.
 
-# Revision 4    /    Mixed workflows
+# Revision 5    /    Mixed workflows
 
 A user lists tickets, creates one, accepts, comments and resolves, then reads analytics and articles. Every third iteration adds a reopen cycle. The instrumented API uses a 256 MiB heap.
 
@@ -384,49 +389,45 @@ Initial synthetic data included 10,000 tickets across 3 departments and 7 states
 
 | Target | HTTP | Req/s | Done | p95 ms | HTTP % fail | Flow % fail |
 |---|---|---|---|---|---|---|
-| 5 | 962 | 15.85 | 67 | 68.29 | 0 | 0 |
-| 25 | 4742 | 78.16 | 327 | 89.04 | 0 | 0 |
-| 50 | 8120 | 131.22 | 558 | 267.68 | 0 | 0 |
-| 100 | 9476 | 148.86 | 630 | 858.41 | 0 | 0 |
+| 5 | 918 | 14.59 | 64 | 96.41 | 0 | 0 |
+| 25 | 4181 | 65.29 | 287 | 226.81 | 0 | 0 |
+| 50 | 6029 | 96.68 | 409 | 612.21 | 0 | 0 |
 
-Done counts verified workflows. Closed-loop ramps include sign-in and warm-up. Each profile schedules 15 seconds up, 30 flat and 15 down, with six seconds between levels. No fixed arrival target applies. Escalation stops at 1% errors or 600 ms p95, or on laptop pressure.
+Done counts verified workflows. Closed-loop ramps include sign-in and warm-up. Each profile schedules 15 seconds up, 30 flat and 15 down, with six seconds between levels. No fixed arrival target applies. Escalation stops at 1% errors or p95 of 150/250/400/600 ms by level, or on laptop pressure.
 
 ## Operation latency at p95 in milliseconds
 
 | Target | create | accept | comment | resolve | reopen |
 |---|---|---|---|---|---|
-| 5 | 135.6 | 28.2 | 19.2 | 31.1 | 37.5 |
-| 25 | 235.3 | 26.3 | 18.4 | 26.5 | 128.4 |
-| 50 | 490.1 | 158.0 | 147.9 | 142.6 | 276.8 |
-| 100 | 981.0 | 591.1 | 691.0 | 651.4 | 736.1 |
+| 5 | 328.0 | 74.0 | 64.0 | 169.3 | 155.5 |
+| 25 | 478.2 | 229.8 | 178.1 | 218.7 | 529.3 |
+| 50 | 782.9 | 531.4 | 477.4 | 582.3 | 523.4 |
 
 | Target | CPU % | RAM % | k6 MiB | API MiB | Pool busy | Exhausted |
 |---|---|---|---|---|---|---|
-| 5 | 54.8 | 79.4 | 35.0 | 374.0 | 2.0 | 0.0 |
-| 25 | 60.5 | 80.3 | 47.0 | 391.0 | 5.0 | 0.0 |
-| 50 | 64.7 | 80.0 | 60.0 | 401.0 | 5.0 | 0.0 |
-| 100 | 69.2 | 80.2 | 84.0 | 406.0 | 5.0 | 0.0 |
+| 5 | 40.4 | 78.0 | 36.0 | 375.0 | 2.0 | 0.0 |
+| 25 | 43.7 | 77.9 | 48.0 | 395.0 | 8.0 | 0.0 |
+| 50 | 82.8 | 78.5 | 59.0 | 408.0 | 8.0 | 0.0 |
 
-Maxima are sampled every two seconds. Five database slots are available. Catalog totals include admin probes. N/M means NOT MEASURED. Outstanding includes unsent and unconsumed outbox rows. Delay covers processed attempts only.
+Maxima are sampled every two seconds. Eight database slots are available. Catalog totals include admin probes. N/M means NOT MEASURED. Outstanding includes unsent and unconsumed outbox rows. Delay covers processed attempts only.
 
 | Target | Outstanding peak | Retried peak | Mean delay s | Cache hits | Misses |
 |---|---|---|---|---|---|
-| 5 | 15.0 | 0.0 | 1.4 | 50 | 0 |
-| 25 | 801.0 | 0.0 | 15.32 | 46 | 2 |
-| 50 | 2425.0 | 0.0 | 60.2 | 48 | 0 |
-| 100 | 4409.0 | 0.0 | 103.12 | 38 | 2 |
+| 5 | 3.0 | 0.0 | 0.14 | 44 | 0 |
+| 25 | 11.0 | 0.0 | 0.22 | 42 | 2 |
+| 50 | 433.0 | 0.0 | 4.88 | 38 | 0 |
 
-PASSED 5 target • peak 5 users, 1.10 iterations/s, 0 reported drops. See mixed4-5.json and matching CSV.
+PASSED 5 target • peak 5 users, 1.02 iterations/s, 0 reported drops. See mixed5-5.json and matching CSV.
 
-PASSED 25 target • peak 25 users, 5.39 iterations/s, 0 reported drops. See mixed4-25.json and matching CSV.
+PASSED 25 target • peak 25 users, 4.48 iterations/s, 0 reported drops. See mixed5-25.json and matching CSV.
 
-PASSED 50 target • peak 50 users, 9.02 iterations/s, 0 reported drops. See mixed4-50.json and matching CSV.
+FAILED 50 target • peak 50 users, 6.56 iterations/s, 0 reported drops. See mixed5-50.json and matching CSV.
 
-FAILED 100 target • peak 100 users, 9.90 iterations/s, 0 reported drops. See mixed4-100.json and matching CSV.
+NOT RUN or incomplete without summary at 100 users. See the progress ledger for stop conditions.
 
-# Revision 4    /    Recovery and incident review
+# Revision 5    /    Recovery and incident review
 
-Outstanding notifications peaked at 4,409. The publisher selects up to 25 IDs per 2.5-second interval. A completed HTTP workflow can still leave pending notifications. The disposable stack was removed after testing. Drain time was NOT MEASURED.
+Outstanding notifications peaked at 433. The publisher selects up to 32 IDs per 120 ms interval. A completed HTTP workflow can still leave pending notifications. The disposable stack was removed after testing. Drain observations are in mixed5-*-drain.json.
 
 ## Conflicts and privacy
 
@@ -434,20 +435,49 @@ Two eligible engineers submitted the same version concurrently. The test require
 
 The incident fixture reviews 25 linked records across two pages. A late report and a prior resolution each invalidate the earlier preview. A fresh resolution must preserve the earlier repair and leave an individual event for each newly resolved request.
 
-Time from batch start to observed grouping was 167.844 ms including client overhead. Database timestamps inside one transaction cannot measure delivery time. See cluster-timing.json.
+Time from batch start to observed grouping was 193.71 ms including client overhead. Database timestamps inside one transaction cannot measure delivery time. See cluster-timing.json.
 
 ## Separate synthetic language check
 
 | TP | FP | FN | TN | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
-| 6 | 3 | 6 | 9 | 66.7% | 50.0% | 57.1% |
+| 12 | 1 | 9 | 18 | 92.3% | 57.1% | 70.6% |
 
-24 synthetic pairs were reserved from tuning. The fixed 0.80 rule misses paraphrases and can match similar wording about different failures. These examples measure a deterministic rule. See heldout.csv.
+40 synthetic pairs were reserved from tuning. The fixed 0.80 rule misses paraphrases and can match similar wording about different failures. These examples measure a deterministic rule. See evaluation5.csv.
 
 ## Fault injection and earlier failures
 
-Mailpit received 2 copies of the test notice after a deferred database failure. Recovery state before manual intervention was done. Replaying an already committed ID separately produced no extra mail. Exactly-once SMTP is unsupported.
+Mailpit received 1 copy or copies of the test notice after a deferred database failure. The database flagged the notice for review. Replaying an already committed ID separately produced no extra mail. Exactly-once SMTP is unsupported.
 
 Earlier failures are retained in r4-*.json. Corrections covered dispatch of a previously consumed ID, waiting for the saved admin status and granting the test role access to the fault injection sequence. See production.json for the final run.
 
 Hosted CI and publication are BLOCKED pending authorization. Independent review needs participants. New read stress tests and full cross-browser testing were NOT RUN.
+
+# Revision 5    /    Measured changes
+
+Both releases started with 10,000 synthetic tickets. The R5 pool increased from five to eight slots, routing history writes were consolidated and the outbox interval changed. These single runs measure the combined configuration. Shared host activity and differing write counts limit attribution.
+
+| VUs | R4 p95 | R5 p95 | Delta | Events | Done | Left | Drain s |
+|---|---|---|---|---|---|---|---|
+| 5 | 68.3 | 96.4 | +41.2% | 261 | 261 | 0 | 0.42 |
+| 25 | 89.0 | 226.8 | +154.7% | 1179 | 1179 | 0 | 0.41 |
+| 50 | 267.7 | 612.2 | +128.7% | 1683 | 1683 | 0 | 0.48 |
+
+Latency in ms. Negative changes are faster. Drain time starts after generator termination and includes polling overhead. Counts describe events created during each stage. Left covers the entire outbox.
+
+## Mail recovery
+
+R4 recorded two copies after a forced rollback. R5 commits delivery intent before contacting SMTP. On uncertainty the operator checks the mailbox and can acknowledge delivery without resending. A mistaken manual retry can still duplicate mail.
+
+## Title comparison at threshold 0.80
+
+| Set | Rule | TP | FP | FN | TN | F1 |
+|---|---|---|---|---|---|---|
+| legacy | baseline | 6 | 3 | 6 | 9 | 57.1% |
+| legacy | current | 6 | 0 | 6 | 12 | 66.7% |
+| validation | baseline | 0 | 1 | 5 | 4 | 0.0% |
+| validation | current | 5 | 0 | 0 | 5 | 100.0% |
+| test | baseline | 4 | 4 | 17 | 15 | 27.6% |
+| test | current | 12 | 1 | 9 | 18 | 70.6% |
+
+The original 24 pairs informed development. The separate validation and test pairs were hand written after the rules were fixed. These are synthetic, not an independent field validation. See tests/fixtures/fifth.csv and benchmarks/scripts/Fifth.java.

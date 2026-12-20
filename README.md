@@ -1,5 +1,11 @@
 # ResolveX
 
+## Revision 5
+
+[Release review](docs/ResolveX-Revision-5-Completion-Report.md) · [Open issues](docs/ResolveX-Revision-5-Pending-Work.md) · [15 lessons](docs/learning/README.md) · [75 interview questions](docs/ResolveX-Revision-5-Interview-Guide.md)
+
+215 functional checks passed. The 50-user latency gate failed. Read the review before using the results. Older release counts below are historical.
+
 ## Revision 4
 
 See the [23-phase review](docs/ACCEPTANCE.md), [current report](docs/reports/ResolveX-Test-and-Performance-Report.md) and [restart notes](RESUME.md). Eligible engineers can claim open tickets. Administrators can review linked records before a shared resolution, replay failed announcements and download scoped reports. Earlier measurements below belong to the releases indicated.

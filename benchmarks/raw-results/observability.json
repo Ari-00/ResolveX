@@ -2,26 +2,26 @@
   {
     "name": "Grafana database healthy",
     "passed": true,
-    "ms": 22047.0
+    "ms": 22500.0
   },
   {
     "name": "11 provisioned panels",
     "passed": true,
-    "ms": 31.0
+    "ms": 94.0
   },
   {
     "name": "resolvex scrape healthy",
     "passed": true,
-    "ms": 15.0
+    "ms": 31.0
   },
   {
     "name": "broker scrape healthy",
     "passed": true,
-    "ms": 16.0
+    "ms": 15.0
   },
   {
     "name": "Dashboard rendered in Chrome",
     "passed": true,
-    "ms": 7500.0
+    "ms": 8875.0
   }
 ]

@@ -71,7 +71,7 @@ export function Failures({
   retry,
 }: {
   rows: Failure[];
-  retry: (f: Failure, reason: string) => void;
+  retry: (f: Failure, reason: string, decision: string) => void;
 }) {
   return (
     <section>
@@ -92,14 +92,37 @@ export function Failures({
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                retry(f, String(new FormData(e.currentTarget).get("reason")));
+                const form = new FormData(e.currentTarget);
+                retry(
+                  f,
+                  String(form.get("reason")),
+                  String(form.get("decision") || "retry"),
+                );
               }}
             >
               <label>
-                Replay reason
+                Review reason
                 <input name="reason" required maxLength={256} />
               </label>
-              <button className="primary">Retry delivery</button>
+              {f.stage === "UNCERTAIN" ? (
+                <>
+                  <label>
+                    Mailbox verification
+                    <select required name="decision" defaultValue="">
+                      <option value="" disabled>
+                        Verify with recipient first
+                      </option>
+                      <option value="received">
+                        Received — confirm without sending
+                      </option>
+                      <option value="missing">Confirmed missing — retry</option>
+                    </select>
+                  </label>
+                  <button className="primary">Save decision</button>
+                </>
+              ) : (
+                <button className="primary">Retry delivery</button>
+              )}
             </form>
           </details>
         ))

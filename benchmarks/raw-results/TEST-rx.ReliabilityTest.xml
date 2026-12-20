@@ -1,8 +1,8 @@
-<?xml version='1.0' encoding='utf-8'?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="rx.ReliabilityTest" time="1.191" tests="5" errors="0" skipped="0" failures="0" flakes="0">
-  <testcase name="customWeights" classname="rx.ReliabilityTest" time="0.009" />
-  <testcase name="productionKeyGuard" classname="rx.ReliabilityTest" time="0.003" />
-  <testcase name="duplicateMessageDoesNotEmail" classname="rx.ReliabilityTest" time="0.981" />
+<?xml version='1.0' encoding='utf8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="rx.ReliabilityTest" time="1.883" tests="5" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="customWeights" classname="rx.ReliabilityTest" time="0.005" />
+  <testcase name="productionKeyGuard" classname="rx.ReliabilityTest" time="0.001" />
+  <testcase name="duplicateMessageDoesNotEmail" classname="rx.ReliabilityTest" time="1.583" />
   <testcase name="noAdminAccess" classname="rx.ReliabilityTest" time="0.002" />
-  <testcase name="offlineRedisFallsBack" classname="rx.ReliabilityTest" time="0.188" />
+  <testcase name="offlineRedisFallsBack" classname="rx.ReliabilityTest" time="0.281" />
 </testsuite>

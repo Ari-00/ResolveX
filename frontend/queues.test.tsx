@@ -76,3 +76,25 @@ test("editing a second user clears stale skills and focuses role", () => {
   expect((v.getByRole("checkbox") as HTMLInputElement).checked).toBe(false);
   expect(document.activeElement).toBe(v.getByDisplayValue("EMPLOYEE"));
 });
+
+import { Failures } from "./Operations";
+test("uncertain mail requires mailbox verification", () => {
+  const retry = vi.fn();
+  const row = {
+    id: 1,
+    stage: "UNCERTAIN",
+    failed: "2026-01-01",
+    replays: 0,
+    attempts: 0,
+  };
+  const v = render(<Failures rows={[row]} retry={retry} />);
+  fireEvent.click(v.getByText(/UNCERTAIN/));
+  fireEvent.change(v.getByLabelText("Review reason"), {
+    target: { value: "Mailbox checked" },
+  });
+  const decision = v.getByRole("combobox") as HTMLSelectElement;
+  expect(decision.checkValidity()).toBe(false);
+  fireEvent.change(decision, { target: { value: "received" } });
+  fireEvent.click(v.getByRole("button", { name: "Save decision" }));
+  expect(retry).toHaveBeenCalledWith(row, "Mailbox checked", "received");
+});

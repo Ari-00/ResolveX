@@ -1,0 +1,51 @@
+split,anchor,candidate,related
+validation,vpn failed,vpn failure,1
+validation,email down,email offline,1
+validation,printer offline,printer not offline,0
+validation,portal error 401,portal error 403,0
+validation,wifi dropping,wireless disconnecting,1
+validation,login slow,login failed,0
+validation,payroll login unavailable,payroll login offline,1
+validation,scanner connection failed,scanner connection training,0
+validation,teams sign in failure,teams login failed,1
+validation,west printer jam,east printer jam,0
+test,North branch router down,North branch router unavailable,1
+test,North branch router down,South branch router down,0
+test,Remote desktop failed,Remote desktop failure again,1
+test,Remote desktop failed,Remote desktop is slow,0
+test,Intranet login failed,Intranet sign in fails,1
+test,Intranet login failed,Intranet login failed guide,0
+test,Accounts printer jammed,Accounts printer stuck,1
+test,Accounts printer jammed,Accounts printer missing toner,0
+test,Email delayed,Mail late,1
+test,Email delayed,Mail deleted,0
+test,Guest wifi offline,Guest wireless kaam nahi kar raha hai,1
+test,Guest wifi offline,Guest wifi not offline,0
+test,Build server error 502,Error 502 build server,1
+test,Build server error 502,Build server error 503,0
+test,CRM application down,CRM site unreachable,1
+test,CRM application down,CRM application slow,0
+test,Office Wi-Fi disconnects,Office wireless dropping,1
+test,Office Wi-Fi disconnects,Office Wi-Fi disconnects training,0
+test,Video conference frozen,Meeting video stuck,1
+test,Video conference frozen,Video conference audio lost,0
+test,VPN cannot connect,VPN connection unavailable,1
+test,VPN cannot connect,VPN can connect,0
+test,Expense tool very slow,Expense tool very sluggish,1
+test,Expense tool very slow,Expense tool very slow after update,1
+test,Payment timeout on floor 11,Payment timeout on floor 12,0
+test,Payment timeout on floor 11,Payment timeout floor 11,1
+test,Customer data export failed,Customer data export failed yesterday,1
+test,Customer data export failed,Customer data import failed,0
+test,Team drive down,Shared storage inaccessible,1
+test,Team drive down,Team drive permission request,0
+test,Office printer offline,Office prnter offline,1
+test,Office printer offline,Office scanner offline,0
+test,Mobile VPN offline,Mobile VPN nahi chal raha,1
+test,Mobile VPN offline,Desktop VPN offline,0
+test,Laptop battery not charging,Laptop battery charge nahi ho raha,1
+test,Laptop battery not charging,Laptop battery replacement request,0
+test,Dashboard error AB123 logged,Dashboard error AB456 logged,0
+test,Payroll site down,Payroll site not working,1
+test,West server offline,West server offline maintenance guide,0
+test,Teams crash on start,Teams crashes while starting,1

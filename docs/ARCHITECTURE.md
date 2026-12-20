@@ -15,3 +15,8 @@ See [flow diagrams](diagrams/flows.md).
 ## Revision 4
 
 ClaimService checks eligibility in the transaction. QueueRepository isolates queue SQL. IncidentReview calculates a snapshot before a bulk write. Reports creates scoped exports and DeliveryRecovery handles replay. Desk still coordinates multiple resource types. Operations and Queues separate UI actions from the main shell. See [flows](diagrams/flows.md).
+
+
+## Revision 5
+
+See [ticket and delivery boundaries](ResolveX-Revision-5-Architecture-Report.md). TicketService owns creation and lifecycle mutations.

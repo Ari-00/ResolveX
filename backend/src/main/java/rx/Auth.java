@@ -107,7 +107,7 @@ class Auth {
     if (!header.equals("1")) throw new ResponseStatusException(
       HttpStatus.FORBIDDEN
     );
-    if (input.containsValue(null)) throw new ResponseStatusException(
+    if (input.values().stream().anyMatch(Objects::isNull)) throw new ResponseStatusException(
       HttpStatus.BAD_REQUEST
     );
     String email = input.getOrDefault("email", "").toLowerCase(Locale.ROOT),
@@ -133,8 +133,13 @@ class Auth {
       cookie(res, "", 0);
       return Map.of();
     }
-    if (op.equals("refresh")) email = consume(rx, "refresh");
-    else {
+    if (op.equals("refresh")) {
+      if (rx.isBlank()) {
+        res.setStatus(HttpStatus.NO_CONTENT.value());
+        return Map.of();
+      }
+      email = consume(rx, "refresh");
+    } else {
       if (
         !Set.of("login", "forgot").contains(op)
       ) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);

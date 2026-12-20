@@ -2,7 +2,7 @@
   {
     "name": "employee via Nginx",
     "passed": true,
-    "ms": 8734.0
+    "ms": 11313.0
   },
   {
     "name": "engineer via Nginx",
@@ -12,41 +12,41 @@
   {
     "name": "admin via Nginx",
     "passed": true,
-    "ms": 156.0
+    "ms": 218.0
   },
   {
     "name": "Probe unavailable in regular demo",
     "passed": true,
-    "ms": 16.0
+    "ms": 32.0
   },
   {
     "name": "WebSocket upgrade through Nginx",
     "passed": true,
-    "ms": 781.0
+    "ms": 1796.0
   },
   {
     "name": "Roster edit loads correct identity",
     "passed": true,
-    "ms": 375.0
+    "ms": 532.0
   },
   {
     "name": "Five reports share a suspected incident",
     "passed": true,
-    "ms": 828.0
+    "ms": 1156.0
   },
   {
     "name": "Rejection unlinks all individual reports",
     "passed": true,
-    "ms": 110.0
+    "ms": 125.0
   },
   {
     "name": "Role change invalidates prior access",
     "passed": true,
-    "ms": 297.0
+    "ms": 328.0
   },
   {
     "name": "Role change closes live session",
     "passed": true,
-    "ms": 1296.0
+    "ms": 4250.0
   }
 ]

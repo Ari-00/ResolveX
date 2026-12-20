@@ -41,12 +41,14 @@ try:
   sql("insert into notifications(recipient,body) values('fixture@rx.test','test');update outbox_events set attempts=5",'prior')
   sql('create database upgraded template prior','verify')
   sql(migrations[3].read_text(),'upgraded')
+  sql(migrations[4].read_text(),'upgraded')
+  assert sql("select count(*) from outbox_events where sending_at is null and delivery_attempts=0",'upgraded')=='1'
   upgraded=sql("select count(*) from outbox_events where failure_stage='PUBLISH' and failed_at is not null and replay_count=0",'upgraded')
   assert upgraded=='1' and sql("select count(*) from notifications",'prior')=='1'
-  (raw/'upgrade.json').write_text(json.dumps(dict(fromVersion=3,toVersion=4,method='PostgreSQL template copy and SQL files',failedEventsPreserved=int(upgraded))))
+  (raw/'upgrade.json').write_text(json.dumps(dict(fromVersion=3,toVersion=5,method='PostgreSQL template copy and SQL files',failedEventsPreserved=int(upgraded))))
  sql('create database rx','verify')
  env.update(DB_URL='jdbc:postgresql://127.0.0.1:'+exposed('db',5432)+'/rx',DB_PASSWORD=env['RX_TEST_DB'],DB_USER='postgres',JWT_SECRET=secrets.token_hex(32),SERVER_PORT='18083',MANAGEMENT_SERVER_PORT='18084',POOL='5',SPRING_PROFILES_ACTIVE='dev',RX_EXTRAS='true',SPRING_DATA_REDIS_PORT=exposed('cache',6379),SPRING_RABBITMQ_PORT=env['RX_BROKER_PORT'],SPRING_RABBITMQ_USERNAME='verify',SPRING_RABBITMQ_PASSWORD=env['RX_TEST_BROKER'],MAIL_PORT=exposed('inbox',1025),RX_INBOX_PORT=exposed('inbox',8025),RX_INTERVAL='2000')
- if os.getenv('RX_LADDER')=='1':env.update(SPRING_PROFILES_ACTIVE='dev,benchmark',SPRING_MAIL_PORT=env['MAIL_PORT'])
+ if os.getenv('RX_LADDER')=='1':env.update(POOL='8',SPRING_PROFILES_ACTIVE='dev,benchmark',SPRING_MAIL_PORT=env['MAIL_PORT'])
  with tempfile.TemporaryFile() as output:
   api=sp.Popen([str(java),'-Xmx256m','-XX:ActiveProcessorCount=3','-javaagent:'+str(agent)+'=includes=rx.*,jmx=true,destfile=target/jacoco.exec','-jar','target/resolvex-1.0.0.jar'],env=env,cwd='backend',stdout=output,stderr=sp.STDOUT)
   ready('http://127.0.0.1:18084/actuator/health')

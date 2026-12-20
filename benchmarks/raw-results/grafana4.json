@@ -4,7 +4,7 @@
     "query": "sum(rate(http_server_requests_seconds_count[1m]))",
     "status": "success",
     "values": [
-      "0.08692035870253692"
+      "0.0816501683165017"
     ]
   },
   {
@@ -12,7 +12,7 @@
     "query": "histogram_quantile(0.5,sum by(le)(rate(http_server_requests_seconds_bucket[1m])))",
     "status": "success",
     "values": [
-      "0.01081702892414692"
+      "0.023800998448047294"
     ]
   },
   {
@@ -20,7 +20,7 @@
     "query": "histogram_quantile(0.95,sum by(le)(rate(http_server_requests_seconds_bucket[1m])))",
     "status": "success",
     "values": [
-      "0.5134936612460496"
+      "0.03217942407321768"
     ]
   },
   {
@@ -28,7 +28,7 @@
     "query": "histogram_quantile(0.99,sum by(le)(rate(http_server_requests_seconds_bucket[1m])))",
     "status": "success",
     "values": [
-      "0.5321917025769927"
+      "0.033278870430062"
     ]
   },
   {
@@ -42,7 +42,7 @@
     "query": "sum(jvm_memory_used_bytes)",
     "status": "success",
     "values": [
-      "204816200"
+      "202744736"
     ]
   },
   {
@@ -50,7 +50,7 @@
     "query": "process_cpu_usage",
     "status": "success",
     "values": [
-      "0.002668668167792511"
+      "0.019719663261682438"
     ]
   },
   {

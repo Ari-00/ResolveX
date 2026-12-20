@@ -1,0 +1,23 @@
+# Render Blueprint for ₹0/month free-tier deployment of ResolveX Live Demo
+# IMPORTANT: Use Neon Free PostgreSQL (permanent free tier, unlike Render's 30-day expiring free Postgres).
+# Set DB_URL as a JDBC URL in Render Dashboard: jdbc:postgresql://<neon-host>/<db>?sslmode=require
+services:
+  - type: web
+    name: resolvex-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: POOL
+        value: "4"

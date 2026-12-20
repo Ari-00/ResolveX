@@ -56,8 +56,7 @@ class Automation {
     events.publishEvent(new RefreshViews(targets));
   }
 
-  void history(Object id, String actor, String message, boolean internal) {
-    push(id, internal);
+  void historyQuiet(Object id, String actor, String message, boolean internal) {
     db.update(
       "insert into history(ticket,actor,body,private) values(?,?,?,?)",
       id,
@@ -65,6 +64,11 @@ class Automation {
       message,
       internal
     );
+  }
+
+  void history(Object id, String actor, String message, boolean internal) {
+    historyQuiet(id, actor, message, internal);
+    push(id, internal);
   }
 
   void admins(String body) {
@@ -77,9 +81,27 @@ class Automation {
   void route(UUID id, String category, String dept) {
     var pool = db.query(
       """
-      select email,(skill=? or exists(select from engineer_skills es where es.email=users.email and es.category=?)),count(t.id) filter(where t.resolved is null),available,
-      avg((resolved<=deadline)::int)::float8 from users left join tickets t on engineer=email
-      where role='ENGINEER' and users.department=? group by email
+      with open_load as (
+        select engineer, count(*)::int as cnt
+        from tickets
+        where resolved is null and engineer is not null
+        group by engineer
+      ),
+      perf as (
+        select engineer, avg((resolved<=deadline)::int)::float8 as rate
+        from tickets
+        where resolved is not null and engineer is not null
+        group by engineer
+      )
+      select u.email,
+             (u.skill=? or exists(select 1 from engineer_skills es where es.email=u.email and es.category=?)),
+             coalesce(ol.cnt, 0),
+             u.available,
+             p.rate
+      from users u
+      left join open_load ol on ol.engineer=u.email
+      left join perf p on p.engineer=u.email
+      where u.role='ENGINEER' and u.department=?
       """,
       (r, n) ->
         new Rules.Candidate(
@@ -94,10 +116,9 @@ class Automation {
       dept
     );
     var weights = routing.current();
+    var details = new ArrayList<String>(pool.size());
     for (var c : pool)
-      history(
-        id,
-        "Routing",
+      details.add(
         "Candidate " +
           c.email() +
           " | skill=" +
@@ -112,9 +133,9 @@ class Automation {
           weights.score(c) +
           " eligible=" +
           (c.available() && c.load() < 20) +
-          " | ties: lower load, then email",
-        true
+          " | ties: lower load, then email"
       );
+    if (!details.isEmpty()) historyQuiet(id, "Routing", String.join("\n", details), true);
     Rules.choose(pool, weights).ifPresentOrElse(
       c -> {
         db.update(
@@ -122,13 +143,13 @@ class Automation {
           c.email(),
           id
         );
-        history(id, "Routing", "Assigned to " + c.email(), false);
-        history(
+        historyQuiet(
           id,
           "Routing",
           "Score " + weights.score(c) + " " + weights + " • " + c,
           true
         );
+        history(id, "Routing", "Assigned to " + c.email(), false);
         db.update(
           "insert into notifications(recipient,body) select engineer,number||' assigned' from tickets where id=?",
           id
@@ -139,6 +160,7 @@ class Automation {
   }
 
   void correlate(String title, String category) {
+    var anchor=Rules.features(title);
     var group = db
       .queryForList(
         "select t.id,t.title,creator,incident,priority,i.state from tickets t left join incidents i on i.id=t.incident where t.category=? and resolved is null and t.created>=now()-? * interval '1 minute' order by t.created,t.id",
@@ -147,7 +169,7 @@ class Automation {
       )
       .stream()
       .filter(
-        t -> Rules.similarity(title, (String) t.get("title")) >= threshold
+        t -> Rules.similarity(anchor, Rules.features((String) t.get("title"))) >= threshold
       )
       .toList();
     Integer parent = group

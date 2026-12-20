@@ -56,13 +56,38 @@ class Delivery {
       .build();
   }
 
-  @Scheduled(fixedDelay = 2500)
-  @Transactional
+  @org.springframework.beans.factory.annotation.Value("${rx.publish.batch:64}")
+  int batch = 64;
+
+  // Claim rows in a short atomic statement, publish + wait for broker confirms WITHOUT holding a DB connection,
+  // then persist confirmed/failed outcomes in concise updates. Prevents HikariCP starvation under load.
+  @Scheduled(fixedDelayString = "${rx.publish.interval:100}")
   public void publish() {
-    for (var id : db.queryForList(
-      "select id from outbox_events where sent is null and failed_at is null and attempts<5 and next_attempt<=now() order by id limit 25 for update skip locked",
-      Long.class
-    )) {
+    var claimed = db.queryForList(
+      """
+      with batch as (
+        select id from outbox_events
+        where sent is null and sending_at is null and failed_at is null
+          and attempts<5 and next_attempt<=now()
+        order by id limit ?
+        for update skip locked
+      )
+      update outbox_events o
+      set next_attempt = now() + interval '15 seconds'
+      from batch b
+      where o.id = b.id
+      returning o.id
+      """,
+      Long.class,
+      Math.clamp(batch, 1, 128)
+    );
+    if (claimed.isEmpty()) return;
+
+    var sentIds = new java.util.ArrayList<Long>(claimed.size());
+    var correlations = new java.util.ArrayList<java.util.AbstractMap.SimpleImmutableEntry<Long, CorrelationData>>(claimed.size());
+    var failedIds = new java.util.ArrayList<Long>();
+
+    for (var id : claimed) {
       try {
         var correlation = new CorrelationData(id.toString());
         rabbit.convertAndSend(
@@ -75,27 +100,53 @@ class Delivery {
           },
           correlation
         );
-        if (
-          !correlation.getFuture().get(3, TimeUnit.SECONDS).isAck() ||
-          correlation.getReturned() != null
-        ) throw new IllegalStateException();
-        db.update("update outbox_events set sent=now() where id=?", id);
+        correlations.add(new java.util.AbstractMap.SimpleImmutableEntry<>(id, correlation));
       } catch (Exception ex) {
-        failures.increment();
-        org.slf4j.LoggerFactory.getLogger(Delivery.class).warn(
-          "Notification publish failed for {}",
-          id
-        );
-        db.update(
-          "update outbox_events set attempts=attempts+1,next_attempt=now()+interval '30 seconds' where id=?",
-          id
-        );
-        db.update(
-          "update outbox_events set failed_at=now(),failure_stage='PUBLISH' where id=? and attempts>=5",
-          id
-        );
-        break;
+        failedIds.add(id);
       }
+    }
+
+    for (var entry : correlations) {
+      var id = entry.getKey();
+      var correlation = entry.getValue();
+      try {
+        var confirm = correlation.getFuture().get(3, TimeUnit.SECONDS);
+        if (!confirm.isAck() || correlation.getReturned() != null) {
+          failedIds.add(id);
+        } else {
+          sentIds.add(id);
+        }
+      } catch (Exception ex) {
+        failedIds.add(id);
+      }
+    }
+
+    if (!sentIds.isEmpty()) {
+      db.batchUpdate(
+        "update outbox_events set sent=now() where id=?",
+        sentIds,
+        sentIds.size(),
+        (ps, id) -> ps.setLong(1, id)
+      );
+    }
+
+    for (var id : failedIds) {
+      failures.increment();
+      org.slf4j.LoggerFactory.getLogger(Delivery.class).warn(
+        "Notification publish failed for {}",
+        id
+      );
+      db.update(
+        """
+        update outbox_events
+        set attempts=attempts+1,
+            next_attempt=now()+interval '30 seconds',
+            failed_at=case when attempts+1>=5 then now() else failed_at end,
+            failure_stage=case when attempts+1>=5 then 'PUBLISH' else failure_stage end
+        where id=? and sent is null
+        """,
+        id
+      );
     }
   }
 
@@ -113,33 +164,44 @@ class Delivery {
     failures.increment();
   }
 
+  // Commit intent before SMTP. On an uncertain outcome a redelivery must never resend.
   @RabbitListener(queues = "rx.notices")
-  @Transactional
   public void deliver(String message) {
     Long id = Long.valueOf(message);
-    if (
-      db.update(
-        "update outbox_events set consumed=now() where id=? and consumed is null",
-        id
-      ) == 0
-    ) return;
-    var row = db.queryForMap(
-      "select *,greatest(0,extract(epoch from clock_timestamp()-created)*1000)::bigint as elapsed_ms from notifications where id=?",
-      id
-    );
-    latency.record((Long) row.get("elapsed_ms"), TimeUnit.MILLISECONDS);
-    if (
-      !db.queryForObject(
-        "select coalesce((select alerts from preferences where email=?),true)",
-        Boolean.class,
-        row.get("recipient")
+    var rows = db.queryForList("""
+      with chosen as (
+        select n.id,n.recipient,n.body,n.created,coalesce(p.alerts,true) as alert
+        from notifications n left join preferences p on n.recipient=p.email where n.id=?
       )
-    ) return;
+      update outbox_events o set
+        sending_at=case when c.alert then clock_timestamp() end,
+        delivery_attempts=delivery_attempts+1,
+        consumed=case when not c.alert then clock_timestamp() end
+      from chosen c where o.id=c.id and o.consumed is null and o.sending_at is null and o.failed_at is null
+      returning c.recipient,c.body,c.alert,
+        greatest(0,extract(epoch from clock_timestamp()-c.created)*1000)::bigint as elapsed_ms
+      """,id);
+    if (rows.isEmpty()) return;
+    var row=rows.getFirst();
+    latency.record((Long) row.get("elapsed_ms"), TimeUnit.MILLISECONDS);
+    if (!Boolean.TRUE.equals(row.get("alert"))) return;
     var mail = new SimpleMailMessage();
     mail.setTo((String) row.get("recipient"));
     mail.setFrom("support@rx.test");
     mail.setSubject("ResolveX notification #" + id);
     mail.setText((String) row.get("body"));
-    sender.send(mail);
+    try {
+      sender.send(mail);
+      db.update("update outbox_events set consumed=clock_timestamp(),sending_at=null where id=? and consumed is null",id);
+    } catch (RuntimeException ex) {
+      db.update("update outbox_events set failed_at=now(),failure_stage='UNCERTAIN' where id=? and consumed is null",id);
+      failures.increment();
+      org.slf4j.LoggerFactory.getLogger(Delivery.class).warn("Review required for notification {}",id);
+    }
+  }
+
+  @Scheduled(fixedDelay = 30000)
+  public void recoverInterrupted() {
+    db.update("update outbox_events set failed_at=now(),failure_stage='UNCERTAIN' where sending_at<now()-interval '5 minutes' and consumed is null and failed_at is null");
   }
 }

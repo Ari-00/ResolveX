@@ -33,6 +33,6 @@ for repeat in range(4):
    if perf_counter()-t>12:raise TimeoutError('Notification delivery')
    sleep(.025)
   rows.append(dict(run=repeat,variant='inline' if inline else 'queued',api=[ms],complete=1000*(perf_counter()-t)))
-(raw/('comparisons4.json' if __import__('os').getenv('RX_LADDER')=='1' else 'comparisons.json')).write_text(json.dumps(rows,indent=2))
+(raw/('comparisons5.json' if __import__('os').getenv('RX_LADDER')=='1' else 'comparisons.json')).write_text(json.dumps(rows,indent=2))
 for v in ['direct','cached','inline','queued']:
  print(v,[round(statistics.median(r['api']),2) for r in rows if r['variant']==v and r['run']])

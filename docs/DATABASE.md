@@ -35,3 +35,7 @@ V3 adds a singleton routing_config row with a version managed by JPA and a datab
 ## Revision 4
 
 Flyway V4 adds failed_at, failure_stage and replay_count to outbox_events. An index selects unresolved failures and another supports open offers by department and priority. Existing exhausted unsent events are marked failed. Use a backup and test upgrades on a copy. See diagrams/flows.md.
+
+## V5 delivery migration
+
+The new sending_at timestamp marks intent before external SMTP. delivery_attempts increments when the listener acquires an event, including suppressed emails. A partial index covers interrupted delivery and another supports unresolved category lookups. Ordinary publish failures retain their existing retry markers. Pending mail after a crash becomes eligible for operator review after five minutes. Keep a database backup before migrating. Do not roll back to an older consumer while uncertain intents exist.
