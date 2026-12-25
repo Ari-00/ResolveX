@@ -1,8 +1,8 @@
 # ResolveX
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://resolvex-ari-demo.meshedseal128.chatgpt.site/)
+[![Live App](https://img.shields.io/badge/Live%20App-Visit%20Website-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://resolvex-seza.onrender.com/)
 
-Try the service desk as an employee, engineer, or administrator. This demo uses sample tickets and keeps changes in the current browser tab.
+Sign in to your workspace or explore the service desk in a temporary 30-minute workspace as an employee, engineer, or administrator.
 
 ## Revision 5
 
