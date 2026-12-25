@@ -1,5 +1,9 @@
 # ResolveX
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-22C55E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://resolvex-ari-demo.meshedseal128.chatgpt.site/)
+
+Try the service desk as an employee, engineer, or administrator. This demo uses sample tickets and keeps changes in the current browser tab.
+
 ## Revision 5
 
 [Release review](docs/ResolveX-Revision-5-Completion-Report.md) · [Open issues](docs/ResolveX-Revision-5-Pending-Work.md) · [15 lessons](docs/learning/README.md) · [75 interview questions](docs/ResolveX-Revision-5-Interview-Guide.md)
